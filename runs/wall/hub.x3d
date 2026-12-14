@@ -1,0 +1,384 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE X3D PUBLIC 'ISO//Web3D//DTD X3D 4.0//EN' 'https://www.web3d.org/specifications/x3d-4.0.dtd'>
+<X3D profile='CADInterchange' version='4.0'>
+  <head>
+    <unit category='length' name='millimetre' conversionFactor='0.001'/>
+    <meta name='title' content='External wall W-01 + window WIN-01 (IFC4)'/>
+    <meta name='x3dcad:ifc-sha256' content='a9528f4c3a6b3d900ffb50c7d2bfaadbe51b6f4361b1cfd8c86bc9990bb9196e'/>
+    <meta name='x3dcad:mapping' content='IfcBuildingStorey-&gt;CADLayer, IfcBuilding-&gt;CADAssembly, IfcElement-&gt;CADPart, evaluated face-&gt;CADFace'/>
+  </head>
+  <Scene>
+    <WorldInfo title='External wall W-01 + window WIN-01 (IFC4)'>
+      <MetadataSet name='x3dcad:hub' containerField='metadata' reference='IFC4 ADD2 TC1 (ISO 16739-1)'>
+        <MetadataSet name='ifc' containerField='value'>
+          <MetadataString name='url' value='&quot;wall.ifc&quot;' containerField='value'/>
+          <MetadataString name='sha256' value='&quot;a9528f4c3a6b3d900ffb50c7d2bfaadbe51b6f4361b1cfd8c86bc9990bb9196e&quot;' containerField='value'/>
+          <MetadataInteger name='entities' value='70' containerField='value'/>
+          <MetadataInteger name='relationships' value='9' containerField='value'/>
+        </MetadataSet>
+        <MetadataSet name='tape' containerField='value'>
+          <MetadataSet name='extrude' containerField='value'>
+            <MetadataString name='ifc' value='&quot;IfcExtrudedAreaSolid(IfcRectangleProfileDef 4000x200, depth 2700)&quot;' containerField='value'/>
+            <MetadataString name='x3d' value='&quot;mlab: plate min 0 0 0 max 4000 200 2700&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='void' containerField='value'>
+            <MetadataString name='ifc' value='&quot;IfcRelVoidsElement(W-01, O-01: box 1200x1500 through 200)&quot;' containerField='value'/>
+            <MetadataString name='x3d' value='&quot;mlab: pocket (a box cut) - not in the kernel vocabulary yet&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='fill' containerField='value'>
+            <MetadataString name='ifc' value='&quot;IfcRelFillsElement(O-01, WIN-01)&quot;' containerField='value'/>
+            <MetadataString name='x3d' value='&quot;CADPart WIN-01 placed in the opening&apos;s frame&quot;' containerField='value'/>
+          </MetadataSet>
+        </MetadataSet>
+      </MetadataSet>
+    </WorldInfo>
+    <Viewpoint description='Street' position='2000 1350 9000' centerOfRotation='2000 1350 -100'/>
+    <CADLayer name='IfcBuildingStorey Level 0 [3Q0A7KyoDNCPGHgyuVhwQt]'>
+      <CADAssembly name='IfcBuilding Pavilion [26nfUch0TMsBAoDYliFiuc]'>
+        <CADPart DEF='P_W_01' name='W-01' rotation='1 0 0 -1.570796'>
+          <MetadataSet name='ifc' containerField='metadata'>
+            <MetadataString name='GlobalId' value='&quot;2fhQtp4UzNpAda5$xeIbgt&quot;' containerField='value'/>
+            <MetadataString name='class' value='&quot;IfcWall&quot;' containerField='value'/>
+            <MetadataString name='Pset_WallCommon.FireRating' value='&quot;REI 120&quot;' containerField='value'/>
+            <MetadataDouble name='Pset_WallCommon.ThermalTransmittance' value='0.28' containerField='value'/>
+            <MetadataDouble name='Qto_WallBaseQuantities.NetVolume' value='1.8' containerField='value'/>
+          </MetadataSet>
+          <CADFace DEF='WF00' name='wall face -y'>
+            <Shape containerField='shape'>
+              <Appearance DEF='APPW_W_01'>
+                <PhysicalMaterial baseColor='0.72 0.70 0.66' roughness='0.85'/>
+              </Appearance>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3 4 5 6 4 6 7 8 9 10 8 10 11 12 13 14 12 14 15'>
+                <Coordinate point='0 0 0 1400 0 0 1400 0 2700 0 0 2700 2600 0 0 4000 0 0 4000 0 2700 2600 0 2700 1400 0 0 2600 0 0 2600 0 900 1400 0 900 1400 0 2400 2600 0 2400 2600 0 2700 1400 0 2700'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF01' name='wall face +y'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_W_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3 4 5 6 4 6 7 8 9 10 8 10 11 12 13 14 12 14 15'>
+                <Coordinate point='0 200 0 0 200 2700 1400 200 2700 1400 200 0 2600 200 0 2600 200 2700 4000 200 2700 4000 200 0 1400 200 0 1400 200 900 2600 200 900 2600 200 0 1400 200 2400 1400 200 2700 2600 200 2700 2600 200 2400'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF02' name='wall face -x'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_W_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='0 0 0 0 0 2700 0 200 2700 0 200 0'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF03' name='wall face +x'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_W_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='4000 0 0 4000 200 0 4000 200 2700 4000 0 2700'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF04' name='wall face -z'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_W_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='0 0 0 0 200 0 4000 200 0 4000 0 0'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF05' name='wall face +z'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_W_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='0 0 2700 4000 0 2700 4000 200 2700 0 200 2700'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF06' name='reveal jamb left'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_W_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1400 200 900 1400 200 2400 1400 0 2400 1400 0 900'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF07' name='reveal jamb right'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_W_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='2600 0 2400 2600 200 2400 2600 200 900 2600 0 900'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF08' name='reveal sill'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_W_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='2600 0 900 2600 200 900 1400 200 900 1400 0 900'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF09' name='reveal head'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_W_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1400 200 2400 2600 200 2400 2600 0 2400 1400 0 2400'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+        </CADPart>
+        <CADPart DEF='P_WIN_01' name='WIN-01' rotation='1 0 0 -1.570796'>
+          <MetadataSet name='ifc' containerField='metadata'>
+            <MetadataString name='GlobalId' value='&quot;1K9_fiTyjHLP8iSb$gd_jW&quot;' containerField='value'/>
+            <MetadataString name='class' value='&quot;IfcWindow&quot;' containerField='value'/>
+            <MetadataDouble name='Pset_WindowCommon.ThermalTransmittance' value='1.2' containerField='value'/>
+            <MetadataString name='fills' value='&quot;IfcOpeningElement O-01 [01GPSQ8XnJ5u2OnSbDz4Rh]&quot;' containerField='value'/>
+          </MetadataSet>
+          <CADFace DEF='WF10' name='frame jamb L -x'>
+            <Shape containerField='shape'>
+              <Appearance DEF='APPW_WIN_01'>
+                <PhysicalMaterial baseColor='0.36 0.33 0.30' roughness='0.85'/>
+              </Appearance>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1400 65 900 1400 65 2400 1400 135 2400 1400 135 900'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF11' name='frame jamb L +x'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 65 900 1460 135 900 1460 135 2400 1460 65 2400'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF12' name='frame jamb L -y'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1400 65 900 1460 65 900 1460 65 2400 1400 65 2400'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF13' name='frame jamb L +y'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1400 135 900 1400 135 2400 1460 135 2400 1460 135 900'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF14' name='frame jamb L -z'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1400 65 900 1400 135 900 1460 135 900 1460 65 900'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF15' name='frame jamb L +z'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1400 65 2400 1460 65 2400 1460 135 2400 1400 135 2400'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF16' name='frame jamb R -x'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='2540 65 900 2540 65 2400 2540 135 2400 2540 135 900'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF17' name='frame jamb R +x'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='2600 65 900 2600 135 900 2600 135 2400 2600 65 2400'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF18' name='frame jamb R -y'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='2540 65 900 2600 65 900 2600 65 2400 2540 65 2400'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF19' name='frame jamb R +y'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='2540 135 900 2540 135 2400 2600 135 2400 2600 135 900'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF20' name='frame jamb R -z'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='2540 65 900 2540 135 900 2600 135 900 2600 65 900'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF21' name='frame jamb R +z'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='2540 65 2400 2600 65 2400 2600 135 2400 2540 135 2400'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF22' name='frame sill -x'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 65 900 1460 65 960 1460 135 960 1460 135 900'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF23' name='frame sill +x'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='2540 65 900 2540 135 900 2540 135 960 2540 65 960'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF24' name='frame sill -y'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 65 900 2540 65 900 2540 65 960 1460 65 960'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF25' name='frame sill +y'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 135 900 1460 135 960 2540 135 960 2540 135 900'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF26' name='frame sill -z'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 65 900 1460 135 900 2540 135 900 2540 65 900'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF27' name='frame sill +z'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 65 960 2540 65 960 2540 135 960 1460 135 960'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF28' name='frame head -x'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 65 2340 1460 65 2400 1460 135 2400 1460 135 2340'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF29' name='frame head +x'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='2540 65 2340 2540 135 2340 2540 135 2400 2540 65 2400'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF30' name='frame head -y'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 65 2340 2540 65 2340 2540 65 2400 1460 65 2400'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF31' name='frame head +y'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 135 2340 1460 135 2400 2540 135 2400 2540 135 2340'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF32' name='frame head -z'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 65 2340 1460 135 2340 2540 135 2340 2540 65 2340'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF33' name='frame head +z'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_WIN_01'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 65 2400 2540 65 2400 2540 135 2400 1460 135 2400'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF34' name='glazing -x'>
+            <Shape containerField='shape'>
+              <Appearance DEF='APPW_glass'>
+                <PhysicalMaterial baseColor='0.55 0.75 0.85' roughness='0.05' transparency='0.7'/>
+              </Appearance>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 96 960 1460 96 2340 1460 104 2340 1460 104 960'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF35' name='glazing +x'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_glass'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='2540 96 960 2540 104 960 2540 104 2340 2540 96 2340'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF36' name='glazing -y'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_glass'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 96 960 2540 96 960 2540 96 2340 1460 96 2340'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF37' name='glazing +y'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_glass'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 104 960 1460 104 2340 2540 104 2340 2540 104 960'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF38' name='glazing -z'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_glass'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 96 960 1460 104 960 2540 104 960 2540 96 960'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='WF39' name='glazing +z'>
+            <Shape containerField='shape'>
+              <Appearance USE='APPW_glass'/>
+              <IndexedTriangleSet solid='true' index='0 1 2 0 2 3'>
+                <Coordinate point='1460 96 2340 2540 96 2340 2540 104 2340 1460 104 2340'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+        </CADPart>
+      </CADAssembly>
+    </CADLayer>
+  </Scene>
+</X3D>

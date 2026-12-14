@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X3D·CAD Keystone: the digital thread, in one scene graph</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="mark">◆</span><b>X3D·CAD</b><i>KEYSTONE</i><span class="sub">ISO 19775 as the hub of CAD · CAE · CAM · BIM</span></div>
+  <nav id="specimens"></nav>
+  <nav id="lenses">
+    <button data-lens="shop" title="Machinist: traveler, drill chart, gauges, setups">SHOP</button>
+    <button data-lens="eng" title="Engineer: evidence, hypotheses, FEA, tolerances, thread">ENGINEERING</button>
+    <button data-lens="exec" title="Management: readiness, cost, risk, release blockers">EXECUTIVE</button>
+    <button data-lens="guide" title="The concepts: layer cake, rosetta, gaps, false friends, laws">FIELD GUIDE</button>
+  </nav>
+  <div id="kpis"></div>
+</header>
+<main id="main">
+  <aside id="left"></aside>
+  <section id="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="ov"></canvas>
+    <div id="modes"></div>
+    <div id="hud"></div>
+    <div id="tip"></div>
+    <div id="scrub"><button id="play" title="replay the tape">▶</button><input id="step" type="range" min="0" max="0" value="0"><span id="steplabel"></span></div>
+    <div id="clip"><label>SECTION <select id="clipaxis"><option value="-1">off</option><option value="0">X</option><option value="1">Y</option><option value="2">Z</option></select></label><input id="clipv" type="range" min="0" max="1000" value="500"><label><input id="explode" type="checkbox"> explode by op</label></div>
+  </section>
+  <aside id="right"></aside>
+</main>
+<section id="drawer">
+  <div class="dtabs"><button data-d="x3d" class="on">hub.x3d</button><button data-d="tape">intent tape</button><button data-d="ifc">wall.ifc</button><button data-d="scad">OpenSCAD</button><span class="dhint">click a face: its CADFace is found here · click a CADFace line: the face lights up</span><button id="dtoggle">▾</button></div>
+  <pre id="src"></pre>
+</section>
+<section id="guide"></section>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

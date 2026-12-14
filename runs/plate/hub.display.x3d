@@ -1,0 +1,1698 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE X3D PUBLIC 'ISO//Web3D//DTD X3D 4.0//EN' 'https://www.web3d.org/specifications/x3d-4.0.dtd'>
+<X3D profile='CADInterchange' version='4.0' xmlns:xsd='http://www.w3.org/2001/XMLSchema-instance' xsd:noNamespaceSchemaLocation='https://www.web3d.org/specifications/x3d-4.0.xsd'>
+  <head>
+    <component name='CADGeometry' level='2'/>
+    <unit category='length' name='millimetre' conversionFactor='0.001'/>
+    <unit category='mass' name='gram' conversionFactor='0.001'/>
+    <unit category='force' name='newton' conversionFactor='1'/>
+    <meta name='title' content='x3d.cad hub - Mounting plate 80x40x8 + boss + 2 holes'/>
+    <meta name='description' content='X3D as the hub of a CAD/CAE digital thread: intent, exact geometry, product structure, PMI, simulation, manufacturing and evidence in one ISO scene graph.'/>
+    <meta name='generator' content='x3d.cad hub.py + x3d-bridge (monstertruck 0.4.3)'/>
+    <meta name='x3dcad:schema' content='x3d.cad.hub/1'/>
+    <meta name='x3dcad:tape-sha256' content='cbef14e96c607b1d4c9c91f353547ed386d1c315df73f5e6d3e7f3db08f3a9c3'/>
+    <meta name='x3dcad:step-sha256' content='b660009db84a4acb63ef7edbb4e8208828786704d4a7d787836162930b46e2ba'/>
+    <meta name='x3dcad:axis-policy' content='source Z-up, runtime Y-up via CADPart rotation; geometry left in source frame'/>
+    <meta name='x3dcad:grades' content='C measured here by a named instrument / L read or reasoned / S assumption'/>
+    <meta name='license' content='derived artefact; monstertruck is Apache-2.0'/>
+  </head>
+  <Scene>
+    <WorldInfo title='Mounting plate 80x40x8 + boss + 2 holes' info='&quot;green baseline: every witness should pass&quot; &quot;Open the x3dcad:hub MetadataSet: it is the product record.&quot;'>
+      <MetadataSet DEF='x3dcad_hub' name='x3dcad:hub' containerField='metadata' reference='https://github.com/hagsmac/x3d.cad'>
+        <!-- INTENT: the executable instruction tape, verbatim. x3d-bridge runs this. -->
+        <MetadataSet name='intent' containerField='value'>
+          <MetadataString name='tape-sha256' value='&quot;cbef14e96c607b1d4c9c91f353547ed386d1c315df73f5e6d3e7f3db08f3a9c3&quot;' containerField='value'/>
+          <MetadataString name='normalized' value='&quot;19 Metadata children given containerField=&apos;value&apos; (the source tape left them on the default &apos;metadata&apos;, which in strict X3D is a single SFNode slot); DEF mlab:ops -&gt; mlab_ops (&apos;:&apos; is illegal in xs:ID)&quot;' containerField='value'/>
+          <MetadataSet DEF="mlab_ops" name="mlab:ops" containerField="metadata">
+      <MetadataSet DEF="b1_plate" name="op" containerField="value">
+        <MetadataString name="kind" value="&quot;plate&quot;" containerField="value" />
+        <MetadataDouble name="min" value="0 0 0" containerField="value" />
+        <MetadataDouble name="max" value="80 40 8" containerField="value" />
+      </MetadataSet>
+      <MetadataSet DEF="b2_boss" name="op" containerField="value">
+        <MetadataString name="kind" value="&quot;boss&quot;" containerField="value" />
+        <MetadataDouble name="cx" value="60" containerField="value" />
+        <MetadataDouble name="cy" value="20" containerField="value" />
+        <MetadataDouble name="r" value="4.5" containerField="value" />
+        <MetadataDouble name="h" value="6" containerField="value" />
+        <MetadataDouble name="sink" value="0.5" containerField="value" />
+      </MetadataSet>
+      <MetadataSet DEF="b3_hole" name="op" containerField="value">
+        <MetadataString name="kind" value="&quot;through_hole&quot;" containerField="value" />
+        <MetadataDouble name="cx" value="20" containerField="value" />
+        <MetadataDouble name="cy" value="13" containerField="value" />
+        <MetadataDouble name="r" value="2" containerField="value" />
+        <MetadataInteger name="division" value="16" containerField="value" />
+      </MetadataSet>
+      <MetadataSet DEF="b4_hole" name="op" containerField="value">
+        <MetadataString name="kind" value="&quot;through_hole&quot;" containerField="value" />
+        <MetadataDouble name="cx" value="20" containerField="value" />
+        <MetadataDouble name="cy" value="27" containerField="value" />
+        <MetadataDouble name="r" value="2" containerField="value" />
+        <MetadataInteger name="division" value="16" containerField="value" />
+      </MetadataSet>
+    </MetadataSet>
+        </MetadataSet>
+        <!-- EXACT: the B-rep lives in STEP; X3D binds to it by digest and mirrors its face census. -->
+        <MetadataSet name='exact' containerField='value'>
+          <MetadataString name='format' value='&quot;ISO 10303-21 AP214 (monstertruck writer)&quot;' containerField='value'/>
+          <MetadataString name='url' value='&quot;part.step&quot;' containerField='value'/>
+          <MetadataString name='sha256' value='&quot;b660009db84a4acb63ef7edbb4e8208828786704d4a7d787836162930b46e2ba&quot;' containerField='value'/>
+          <MetadataInteger name='bytes' value='2822398' containerField='value'/>
+          <MetadataInteger name='faces' value='55' containerField='value'/>
+          <MetadataInteger name='edges' value='156' containerField='value'/>
+          <MetadataSet name='census' containerField='value'>
+            <MetadataInteger name='nurbs' value='48' containerField='value'/>
+            <MetadataInteger name='plane' value='7' containerField='value'/>
+          </MetadataSet>
+          <MetadataString name='euler' value='&quot;F=55 E=156&quot;' containerField='value'/>
+          <MetadataString name='grade' value='&quot;C: sha256 computed over the file this hub was built beside&quot;' containerField='value'/>
+        </MetadataSet>
+        <MetadataSet name='material' containerField='value'>
+          <MetadataString name='name' value='&quot;Aluminium 6061-T6&quot;' containerField='value'/>
+          <MetadataString name='standard' value='&quot;ASTM B221&quot;' containerField='value'/>
+          <MetadataDouble name='density_g_mm3' value='0.0027' containerField='value'/>
+          <MetadataInteger name='E_MPa' value='68900' containerField='value'/>
+          <MetadataDouble name='nu' value='0.33' containerField='value'/>
+          <MetadataInteger name='yield_MPa' value='276' containerField='value'/>
+          <MetadataInteger name='uts_MPa' value='310' containerField='value'/>
+          <MetadataDouble name='fatigue_MPa' value='96.5' containerField='value'/>
+          <MetadataString name='_grade' value='&quot;L: handbook values (MMPDS-typical), not a mill cert&quot;' containerField='value'/>
+        </MetadataSet>
+        <MetadataSet name='mass' containerField='value'>
+          <MetadataDouble name='volume-mm3' value='25780.758085227' containerField='value'/>
+          <MetadataDouble name='area-mm2' value='8640.433611626' containerField='value'/>
+          <MetadataDouble name='mass-g' value='69.60804683' containerField='value'/>
+          <MetadataDouble name='com-mm' value='40.451885696 19.999999999 4.103618796' containerField='value'/>
+          <MetadataDouble name='inertia-g-mm2' value='9612.677779042 8.59e-07 -140.994724007 8.59e-07 37468.25758253 4.39e-07 -140.994724007 4.39e-07 46243.776667957' containerField='value'/>
+          <MetadataDouble name='principal-g-mm2' value='9612.135092137 37468.25758253 46244.319354862' containerField='value'/>
+          <MetadataString name='frame' value='&quot;about the centre of mass, source axes (Z-up), millimetres&quot;' containerField='value'/>
+          <MetadataString name='method' value='&quot;divergence theorem over per-face oriented triangles&quot;' containerField='value'/>
+          <MetadataDouble name='intent-volume-mm3' value='25780.641577581' containerField='value'/>
+          <MetadataDouble name='reported-ops-volume-mm3' value='25780.641577581' containerField='value'/>
+          <MetadataDouble name='deficit-mm3' value='-0.116507645' containerField='value'/>
+          <MetadataString name='deficit-explained-by' value='&quot;nothing (no deficit)&quot;' containerField='value'/>
+        </MetadataSet>
+        <MetadataSet name='datums' containerField='value'>
+          <MetadataSet name='A' containerField='value'>
+            <MetadataString name='label' value='&quot;underside&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;plane:8d2aa7b248ca6443&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='B' containerField='value'>
+            <MetadataString name='label' value='&quot;left end&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;plane:71ec726dc300cbce&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='C' containerField='value'>
+            <MetadataString name='label' value='&quot;front side&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;plane:5ace82d63a364145&quot;' containerField='value'/>
+          </MetadataSet>
+        </MetadataSet>
+        <!-- PMI: semantic GD&T. X3D 4.0 has no PMI node; this is the proposed x3dcad:pmi convention. -->
+        <MetadataSet name='pmi' containerField='value' reference='ASME Y14.5-2018 / ISO 1101 / STEP AP242 semantic PMI'>
+          <MetadataSet name='P1' containerField='value'>
+            <MetadataString name='text' value='&quot;Ø4.0 +0.1/0 THRU&quot;' containerField='value'/>
+            <MetadataString name='type' value='&quot;size&quot;' containerField='value'/>
+            <MetadataString name='feature' value='&quot;b3_hole&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;nurbs:1242613eecbd2e69&quot; &quot;nurbs:d2ec66a32163ef3a&quot; &quot;nurbs:181269286753afa8&quot; &quot;nurbs:5104de5f248b8761&quot; &quot;nurbs:60a9f7c3cf3b8882&quot; &quot;nurbs:586e087fc590a222&quot; &quot;nurbs:511f1b5435b5110e&quot; &quot;nurbs:d0e2249193bfcb17&quot; &quot;nurbs:5b8ec5dcf59ebae3&quot; &quot;nurbs:1c1281d72c6895ea&quot; &quot;nurbs:a08833d1e3bbedaf&quot; &quot;nurbs:fbc6f0df69fd39de&quot; &quot;nurbs:101ebeacc7cd558c&quot; &quot;nurbs:9076f08c0a0cabec&quot; &quot;nurbs:e3bb9ed41ba26b4a&quot; &quot;nurbs:76ad66a60bdd887c&quot;' containerField='value'/>
+            <MetadataDouble name='nominal' value='4' containerField='value'/>
+            <MetadataDouble name='plus' value='0.1' containerField='value'/>
+            <MetadataDouble name='minus' value='0' containerField='value'/>
+            <MetadataDouble name='measured' value='4.000002157' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='P2' containerField='value'>
+            <MetadataString name='text' value='&quot;⌖ Ø0.2 Ⓜ A B C&quot;' containerField='value'/>
+            <MetadataString name='type' value='&quot;position&quot;' containerField='value'/>
+            <MetadataString name='feature' value='&quot;b3_hole&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;nurbs:1242613eecbd2e69&quot; &quot;nurbs:d2ec66a32163ef3a&quot; &quot;nurbs:181269286753afa8&quot; &quot;nurbs:5104de5f248b8761&quot; &quot;nurbs:60a9f7c3cf3b8882&quot; &quot;nurbs:586e087fc590a222&quot; &quot;nurbs:511f1b5435b5110e&quot; &quot;nurbs:d0e2249193bfcb17&quot; &quot;nurbs:5b8ec5dcf59ebae3&quot; &quot;nurbs:1c1281d72c6895ea&quot; &quot;nurbs:a08833d1e3bbedaf&quot; &quot;nurbs:fbc6f0df69fd39de&quot; &quot;nurbs:101ebeacc7cd558c&quot; &quot;nurbs:9076f08c0a0cabec&quot; &quot;nurbs:e3bb9ed41ba26b4a&quot; &quot;nurbs:76ad66a60bdd887c&quot;' containerField='value'/>
+            <MetadataDouble name='tol' value='0.2' containerField='value'/>
+            <MetadataString name='datums' value='&quot;A|B|C&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='P3' containerField='value'>
+            <MetadataString name='text' value='&quot;Ø4.0 +0.1/0 THRU&quot;' containerField='value'/>
+            <MetadataString name='type' value='&quot;size&quot;' containerField='value'/>
+            <MetadataString name='feature' value='&quot;b4_hole&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;nurbs:32ce79aeebf922bd&quot; &quot;nurbs:15c2e692c8cc754c&quot; &quot;nurbs:0da6c8a4a0a26ca7&quot; &quot;nurbs:7e89e02268b9c788&quot; &quot;nurbs:5028f37f82da5630&quot; &quot;nurbs:9101302686cbe073&quot; &quot;nurbs:398c81f2d6ce6b16&quot; &quot;nurbs:86c529b26a2a9d54&quot; &quot;nurbs:ee27dcc17c7e149f&quot; &quot;nurbs:681d53569d863c96&quot; &quot;nurbs:fb527ed695698f0b&quot; &quot;nurbs:87166a4530738881&quot; &quot;nurbs:4df8bb900813ef64&quot; &quot;nurbs:896d430c7072401d&quot; &quot;nurbs:97983ab7e55418fd&quot; &quot;nurbs:cda18ac0c0c5be54&quot;' containerField='value'/>
+            <MetadataDouble name='nominal' value='4' containerField='value'/>
+            <MetadataDouble name='plus' value='0.1' containerField='value'/>
+            <MetadataDouble name='minus' value='0' containerField='value'/>
+            <MetadataDouble name='measured' value='4.000002157' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='P4' containerField='value'>
+            <MetadataString name='text' value='&quot;⌖ Ø0.2 Ⓜ A B C&quot;' containerField='value'/>
+            <MetadataString name='type' value='&quot;position&quot;' containerField='value'/>
+            <MetadataString name='feature' value='&quot;b4_hole&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;nurbs:32ce79aeebf922bd&quot; &quot;nurbs:15c2e692c8cc754c&quot; &quot;nurbs:0da6c8a4a0a26ca7&quot; &quot;nurbs:7e89e02268b9c788&quot; &quot;nurbs:5028f37f82da5630&quot; &quot;nurbs:9101302686cbe073&quot; &quot;nurbs:398c81f2d6ce6b16&quot; &quot;nurbs:86c529b26a2a9d54&quot; &quot;nurbs:ee27dcc17c7e149f&quot; &quot;nurbs:681d53569d863c96&quot; &quot;nurbs:fb527ed695698f0b&quot; &quot;nurbs:87166a4530738881&quot; &quot;nurbs:4df8bb900813ef64&quot; &quot;nurbs:896d430c7072401d&quot; &quot;nurbs:97983ab7e55418fd&quot; &quot;nurbs:cda18ac0c0c5be54&quot;' containerField='value'/>
+            <MetadataDouble name='tol' value='0.2' containerField='value'/>
+            <MetadataString name='datums' value='&quot;A|B|C&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='P5' containerField='value'>
+            <MetadataString name='text' value='&quot;⏥ 0.05 crown&quot;' containerField='value'/>
+            <MetadataString name='type' value='&quot;flatness&quot;' containerField='value'/>
+            <MetadataString name='feature' value='&quot;b2_boss&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;plane:cb9dc795cae057c9&quot;' containerField='value'/>
+            <MetadataDouble name='tol' value='0.05' containerField='value'/>
+            <MetadataDouble name='measured' value='0' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='P6' containerField='value'>
+            <MetadataString name='text' value='&quot;⏥ 0.05 datum A&quot;' containerField='value'/>
+            <MetadataString name='type' value='&quot;flatness&quot;' containerField='value'/>
+            <MetadataString name='feature' value='&quot;A&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;plane:8d2aa7b248ca6443&quot;' containerField='value'/>
+            <MetadataDouble name='tol' value='0.05' containerField='value'/>
+            <MetadataDouble name='measured' value='0' containerField='value'/>
+          </MetadataSet>
+        </MetadataSet>
+        <MetadataSet name='cae' containerField='value' reference='voxel hex8 linear elasticity (pipeline/fea.py)'>
+          <MetadataSet name='loadcase' containerField='value'>
+            <MetadataString name='id' value='&quot;LC1&quot;' containerField='value'/>
+            <MetadataString name='name' value='&quot;Boss push-down, plate bolted at both holes&quot;' containerField='value'/>
+            <MetadataDouble name='force-N' value='600' containerField='value'/>
+            <MetadataDouble name='direction' value='0 0 -1' containerField='value'/>
+            <MetadataString name='support-query' value='&quot;{\&quot;op\&quot;: [\&quot;b3_hole\&quot;, \&quot;b4_hole\&quot;], \&quot;kind\&quot;: \&quot;curved\&quot;, \&quot;label\&quot;: \&quot;bolt bores\&quot;}&quot;' containerField='value'/>
+            <MetadataString name='load-query' value='&quot;{\&quot;op\&quot;: \&quot;b2_boss\&quot;, \&quot;normal\&quot;: [0, 0, 1], \&quot;extreme\&quot;: \&quot;max\&quot;, \&quot;kind\&quot;: \&quot;plane\&quot;, \&quot;label\&quot;: \&quot;boss crown\&quot;, \&quot;expect\&quot;: 14.0}&quot;' containerField='value'/>
+            <MetadataString name='load-used' value='&quot;boss crown&quot;' containerField='value'/>
+            <MetadataString name='refusal' value='&quot;none&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='calibration' containerField='value'>
+            <MetadataString name='case' value='&quot;cantilever 100.0x10.0x10.0 mm, P 100.0 N&quot;' containerField='value'/>
+            <MetadataDouble name='tip-fe-mm' value='-0.576196841' containerField='value'/>
+            <MetadataDouble name='tip-timoshenko-mm' value='-0.585184325' containerField='value'/>
+            <MetadataDouble name='ratio' value='0.984641618' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='results' containerField='value'>
+            <MetadataInteger name='elements' value='25768' containerField='value'/>
+            <MetadataInteger name='dof' value='90783' containerField='value'/>
+            <MetadataDouble name='vonmises-max-MPa' value='79.111244334' containerField='value'/>
+            <MetadataDouble name='vonmises-p99.5-MPa' value='48.049959725' containerField='value'/>
+            <MetadataDouble name='displacement-max-mm' value='0.192617653' containerField='value'/>
+            <MetadataDouble name='safety-factor' value='4.906666667' containerField='value'/>
+            <MetadataDouble name='reaction-z-N' value='599.999999946' containerField='value'/>
+            <MetadataString name='stress-ancestry' value='&quot;b4_hole:0.509&quot; &quot;b1_plate:0.491&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;L: voxel FE, calibrated each run&quot;' containerField='value'/>
+          </MetadataSet>
+        </MetadataSet>
+        <MetadataSet name='cam' containerField='value' reference='shop assumptions in pipeline/specimens.json (grade S)'>
+          <MetadataSet name='stock' containerField='value'>
+            <MetadataDouble name='size-mm' value='86 46 17' containerField='value'/>
+            <MetadataDouble name='mass-kg' value='0.1815804' containerField='value'/>
+            <MetadataDouble name='buy-to-fly' value='2.608612197' containerField='value'/>
+            <MetadataDouble name='chips-kg' value='0.111972353' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='setups' containerField='value'>
+            <MetadataString name='+Z' value='&quot;face top&quot; &quot;rough + finish profile&quot; &quot;mill boss b2_boss&quot; &quot;drill Ø4 b3_hole&quot; &quot;drill Ø4 b4_hole&quot;' containerField='value'/>
+            <MetadataString name='-Z' value='&quot;face underside (datum A)&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='drill-chart' containerField='value'>
+            <MetadataSet name='b3_hole' containerField='value'>
+              <MetadataDouble name='d-mm' value='4' containerField='value'/>
+              <MetadataDouble name='measured-d-mm' value='4.000002157' containerField='value'/>
+              <MetadataDouble name='depth-mm' value='8' containerField='value'/>
+              <MetadataDouble name='drill-mm' value='4' containerField='value'/>
+              <MetadataString name='iso273' value='&quot;M3.5 medium (3.9)&quot;' containerField='value'/>
+              <MetadataDouble name='axis' value='0 0 1' containerField='value'/>
+              <MetadataDouble name='origin-mm' value='20 13 0' containerField='value'/>
+            </MetadataSet>
+            <MetadataSet name='b4_hole' containerField='value'>
+              <MetadataDouble name='d-mm' value='4' containerField='value'/>
+              <MetadataDouble name='measured-d-mm' value='4.000002157' containerField='value'/>
+              <MetadataDouble name='depth-mm' value='8' containerField='value'/>
+              <MetadataDouble name='drill-mm' value='4' containerField='value'/>
+              <MetadataString name='iso273' value='&quot;M3.5 medium (3.9)&quot;' containerField='value'/>
+              <MetadataDouble name='axis' value='0 0 1' containerField='value'/>
+              <MetadataDouble name='origin-mm' value='20 27 0' containerField='value'/>
+            </MetadataSet>
+          </MetadataSet>
+          <MetadataSet name='time' containerField='value'>
+            <MetadataDouble name='cycle-min' value='8.588038553' containerField='value'/>
+            <MetadataInteger name='setups' value='2' containerField='value'/>
+            <MetadataDouble name='rough-min' value='1.38237473' containerField='value'/>
+            <MetadataDouble name='finish-min' value='1.036852033' containerField='value'/>
+          </MetadataSet>
+          <MetadataString name='unit-cost-usd' value='&quot;q1:143.15&quot; &quot;q5:43.41&quot; &quot;q10:30.95&quot; &quot;q25:23.47&quot; &quot;q50:20.97&quot; &quot;q100:19.73&quot; &quot;q250:18.98&quot; &quot;q500:18.73&quot; &quot;q1000:18.6&quot;' containerField='value'/>
+        </MetadataSet>
+        <MetadataSet name='thread' containerField='value' reference='every downstream reference, resolved as a face query against the as-built B-rep'>
+          <MetadataDouble name='index' value='1' containerField='value'/>
+          <MetadataInteger name='bound' value='13' containerField='value'/>
+          <MetadataInteger name='missing' value='0' containerField='value'/>
+          <MetadataInteger name='misbound' value='0' containerField='value'/>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;datum A&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;PMI / CMM&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;1 face(s)&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;plane:8d2aa7b248ca6443&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;datum B&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;PMI / CMM&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;1 face(s)&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;plane:71ec726dc300cbce&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;datum C&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;PMI / CMM&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;1 face(s)&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;plane:5ace82d63a364145&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;P1 Ø4.0 +0.1/0 THRU&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;drawing / CMM&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;16 wall face(s) born at b3_hole&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;nurbs:1242613eecbd2e69&quot; &quot;nurbs:d2ec66a32163ef3a&quot; &quot;nurbs:181269286753afa8&quot; &quot;nurbs:5104de5f248b8761&quot; &quot;nurbs:60a9f7c3cf3b8882&quot; &quot;nurbs:586e087fc590a222&quot; &quot;nurbs:511f1b5435b5110e&quot; &quot;nurbs:d0e2249193bfcb17&quot; &quot;nurbs:5b8ec5dcf59ebae3&quot; &quot;nurbs:1c1281d72c6895ea&quot; &quot;nurbs:a08833d1e3bbedaf&quot; &quot;nurbs:fbc6f0df69fd39de&quot; &quot;nurbs:101ebeacc7cd558c&quot; &quot;nurbs:9076f08c0a0cabec&quot; &quot;nurbs:e3bb9ed41ba26b4a&quot; &quot;nurbs:76ad66a60bdd887c&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;P2 ⌖ Ø0.2 Ⓜ A B C&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;drawing / CMM&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;16 wall face(s) born at b3_hole&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;nurbs:1242613eecbd2e69&quot; &quot;nurbs:d2ec66a32163ef3a&quot; &quot;nurbs:181269286753afa8&quot; &quot;nurbs:5104de5f248b8761&quot; &quot;nurbs:60a9f7c3cf3b8882&quot; &quot;nurbs:586e087fc590a222&quot; &quot;nurbs:511f1b5435b5110e&quot; &quot;nurbs:d0e2249193bfcb17&quot; &quot;nurbs:5b8ec5dcf59ebae3&quot; &quot;nurbs:1c1281d72c6895ea&quot; &quot;nurbs:a08833d1e3bbedaf&quot; &quot;nurbs:fbc6f0df69fd39de&quot; &quot;nurbs:101ebeacc7cd558c&quot; &quot;nurbs:9076f08c0a0cabec&quot; &quot;nurbs:e3bb9ed41ba26b4a&quot; &quot;nurbs:76ad66a60bdd887c&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;P3 Ø4.0 +0.1/0 THRU&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;drawing / CMM&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;16 wall face(s) born at b4_hole&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;nurbs:32ce79aeebf922bd&quot; &quot;nurbs:15c2e692c8cc754c&quot; &quot;nurbs:0da6c8a4a0a26ca7&quot; &quot;nurbs:7e89e02268b9c788&quot; &quot;nurbs:5028f37f82da5630&quot; &quot;nurbs:9101302686cbe073&quot; &quot;nurbs:398c81f2d6ce6b16&quot; &quot;nurbs:86c529b26a2a9d54&quot; &quot;nurbs:ee27dcc17c7e149f&quot; &quot;nurbs:681d53569d863c96&quot; &quot;nurbs:fb527ed695698f0b&quot; &quot;nurbs:87166a4530738881&quot; &quot;nurbs:4df8bb900813ef64&quot; &quot;nurbs:896d430c7072401d&quot; &quot;nurbs:97983ab7e55418fd&quot; &quot;nurbs:cda18ac0c0c5be54&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;P4 ⌖ Ø0.2 Ⓜ A B C&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;drawing / CMM&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;16 wall face(s) born at b4_hole&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;nurbs:32ce79aeebf922bd&quot; &quot;nurbs:15c2e692c8cc754c&quot; &quot;nurbs:0da6c8a4a0a26ca7&quot; &quot;nurbs:7e89e02268b9c788&quot; &quot;nurbs:5028f37f82da5630&quot; &quot;nurbs:9101302686cbe073&quot; &quot;nurbs:398c81f2d6ce6b16&quot; &quot;nurbs:86c529b26a2a9d54&quot; &quot;nurbs:ee27dcc17c7e149f&quot; &quot;nurbs:681d53569d863c96&quot; &quot;nurbs:fb527ed695698f0b&quot; &quot;nurbs:87166a4530738881&quot; &quot;nurbs:4df8bb900813ef64&quot; &quot;nurbs:896d430c7072401d&quot; &quot;nurbs:97983ab7e55418fd&quot; &quot;nurbs:cda18ac0c0c5be54&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;P5 ⏥ 0.05 crown&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;drawing / CMM&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;1 face(s)&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;plane:cb9dc795cae057c9&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;P6 ⏥ 0.05 datum A&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;drawing / CMM&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;1 face(s)&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;plane:8d2aa7b248ca6443&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;CAM drill b3_hole&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;CAM / traveler&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;16 wall face(s)&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;nurbs:1242613eecbd2e69&quot; &quot;nurbs:d2ec66a32163ef3a&quot; &quot;nurbs:181269286753afa8&quot; &quot;nurbs:5104de5f248b8761&quot; &quot;nurbs:60a9f7c3cf3b8882&quot; &quot;nurbs:586e087fc590a222&quot; &quot;nurbs:511f1b5435b5110e&quot; &quot;nurbs:d0e2249193bfcb17&quot; &quot;nurbs:5b8ec5dcf59ebae3&quot; &quot;nurbs:1c1281d72c6895ea&quot; &quot;nurbs:a08833d1e3bbedaf&quot; &quot;nurbs:fbc6f0df69fd39de&quot; &quot;nurbs:101ebeacc7cd558c&quot; &quot;nurbs:9076f08c0a0cabec&quot; &quot;nurbs:e3bb9ed41ba26b4a&quot; &quot;nurbs:76ad66a60bdd887c&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;CAM drill b4_hole&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;CAM / traveler&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;16 wall face(s)&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;nurbs:32ce79aeebf922bd&quot; &quot;nurbs:15c2e692c8cc754c&quot; &quot;nurbs:0da6c8a4a0a26ca7&quot; &quot;nurbs:7e89e02268b9c788&quot; &quot;nurbs:5028f37f82da5630&quot; &quot;nurbs:9101302686cbe073&quot; &quot;nurbs:398c81f2d6ce6b16&quot; &quot;nurbs:86c529b26a2a9d54&quot; &quot;nurbs:ee27dcc17c7e149f&quot; &quot;nurbs:681d53569d863c96&quot; &quot;nurbs:fb527ed695698f0b&quot; &quot;nurbs:87166a4530738881&quot; &quot;nurbs:4df8bb900813ef64&quot; &quot;nurbs:896d430c7072401d&quot; &quot;nurbs:97983ab7e55418fd&quot; &quot;nurbs:cda18ac0c0c5be54&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;LC1 support: bolt bores&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;FEA&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;32 face(s)&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;nurbs:32ce79aeebf922bd&quot; &quot;nurbs:15c2e692c8cc754c&quot; &quot;nurbs:0da6c8a4a0a26ca7&quot; &quot;nurbs:7e89e02268b9c788&quot; &quot;nurbs:5028f37f82da5630&quot; &quot;nurbs:9101302686cbe073&quot; &quot;nurbs:398c81f2d6ce6b16&quot; &quot;nurbs:86c529b26a2a9d54&quot; &quot;nurbs:ee27dcc17c7e149f&quot; &quot;nurbs:681d53569d863c96&quot; &quot;nurbs:fb527ed695698f0b&quot; &quot;nurbs:87166a4530738881&quot; &quot;nurbs:4df8bb900813ef64&quot; &quot;nurbs:896d430c7072401d&quot; &quot;nurbs:97983ab7e55418fd&quot; &quot;nurbs:cda18ac0c0c5be54&quot; &quot;nurbs:1242613eecbd2e69&quot; &quot;nurbs:d2ec66a32163ef3a&quot; &quot;nurbs:181269286753afa8&quot; &quot;nurbs:5104de5f248b8761&quot; &quot;nurbs:60a9f7c3cf3b8882&quot; &quot;nurbs:586e087fc590a222&quot; &quot;nurbs:511f1b5435b5110e&quot; &quot;nurbs:d0e2249193bfcb17&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='ref' containerField='value'>
+            <MetadataString name='ref' value='&quot;LC1 load: boss crown&quot;' containerField='value'/>
+            <MetadataString name='consumer' value='&quot;FEA&quot;' containerField='value'/>
+            <MetadataString name='status' value='&quot;bound&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;1 face(s)&quot;' containerField='value'/>
+            <MetadataString name='faces' value='&quot;plane:cb9dc795cae057c9&quot;' containerField='value'/>
+          </MetadataSet>
+        </MetadataSet>
+        <MetadataSet name='evidence' containerField='value' reference='loom.block/1 grades'>
+          <MetadataSet name='carrier-audit' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='6' containerField='value'/>
+            <MetadataString name='expectation' value='&quot;null&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='boss-crown' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='63.515105' containerField='value'/>
+            <MetadataDouble name='expectation' value='63.617251' containerField='value'/>
+            <MetadataString name='detail' value='&quot;&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='carrier-audit' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='23' containerField='value'/>
+            <MetadataString name='expectation' value='&quot;null&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='bbox-drift' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='0' containerField='value'/>
+            <MetadataDouble name='expectation' value='0' containerField='value'/>
+            <MetadataString name='detail' value='&quot;&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='carrier-audit' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='39' containerField='value'/>
+            <MetadataString name='expectation' value='&quot;null&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='area-exact' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='12.56629' containerField='value'/>
+            <MetadataDouble name='expectation' value='12.566371' containerField='value'/>
+            <MetadataString name='detail' value='&quot;&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='bbox-drift' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='0' containerField='value'/>
+            <MetadataDouble name='expectation' value='0' containerField='value'/>
+            <MetadataString name='detail' value='&quot;&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='carrier-audit' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='55' containerField='value'/>
+            <MetadataString name='expectation' value='&quot;null&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='area-exact' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='12.56629' containerField='value'/>
+            <MetadataDouble name='expectation' value='12.566371' containerField='value'/>
+            <MetadataString name='detail' value='&quot;&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='topology-gate' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='1' containerField='value'/>
+            <MetadataDouble name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='carrier-audit-final' containerField='value'>
+            <MetadataString name='status' value='&quot;not_applicable&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;L&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataString name='value' value='&quot;null&quot;' containerField='value'/>
+            <MetadataString name='expectation' value='&quot;null&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;faces=55 planes=7 nurbs=48 revolution=0 unique=55&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='control' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='1' containerField='value'/>
+            <MetadataDouble name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;Claim::declare_pass() returned DECLARED_NOT_MEASURED&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='control' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='1' containerField='value'/>
+            <MetadataDouble name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;12.9 vs 12.5664 +/- 0.25 mm^2 -&gt; verdict false (expected false)&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='control' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='1' containerField='value'/>
+            <MetadataDouble name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;with a 5 mm^2 tolerance a 2.7 % error passes: thresholds written after the run prove nothing&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='control' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='1' containerField='value'/>
+            <MetadataDouble name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;a set of L-graded claims did not satisfy the measured gate&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='control' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='1' containerField='value'/>
+            <MetadataDouble name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;a genuinely C-graded pass satisfied the gate&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='control' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='1' containerField='value'/>
+            <MetadataDouble name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;validate() rejected an op outside the vocabulary&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='control' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='1' containerField='value'/>
+            <MetadataDouble name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;validate() on r = 4000 mm (cap 2000) -&gt; refused&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='control' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='1' containerField='value'/>
+            <MetadataDouble name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;validate() on r = 0.01 mm (minimum 0.2) -&gt; refused&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='xml-wellformed' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='290' containerField='value'/>
+            <MetadataString name='expectation' value='&quot;null&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='emit-parse' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d-bridge&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='4' containerField='value'/>
+            <MetadataDouble name='expectation' value='4' containerField='value'/>
+            <MetadataString name='detail' value='&quot;&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='face-orientation' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataInteger name='value' value='0' containerField='value'/>
+            <MetadataInteger name='expectation' value='0' containerField='value'/>
+            <MetadataString name='detail' value='&quot;10876 shared edges checked, 0 parity conflicts. Kernel orientation flags already consistent and outward.&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='volume-vs-reported-ops' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='25780.758' containerField='value'/>
+            <MetadataDouble name='expectation' value='25780.642' containerField='value'/>
+            <MetadataString name='detail' value='&quot;divergence theorem over per-face oriented triangles vs closed-form sum of ops the kernel reported as pass. &quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='realized:b1_plate' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='1' containerField='value'/>
+            <MetadataInteger name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;generalized winding number at (40, 20, 4) inside the intended plate region: material, as intended (kernel reported pass)&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='realized:b2_boss' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='1' containerField='value'/>
+            <MetadataInteger name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;generalized winding number at (60, 20, 11) inside the intended boss region: material, as intended (kernel reported pass)&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='realized:b3_hole' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='0' containerField='value'/>
+            <MetadataInteger name='expectation' value='0' containerField='value'/>
+            <MetadataString name='detail' value='&quot;generalized winding number at (20, 13, 4) inside the intended through_hole region: void, as intended (kernel reported pass)&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='realized:b4_hole' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='0' containerField='value'/>
+            <MetadataInteger name='expectation' value='0' containerField='value'/>
+            <MetadataString name='detail' value='&quot;generalized winding number at (20, 27, 4) inside the intended through_hole region: void, as intended (kernel reported pass)&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='volume-hypothesis' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='0.1165' containerField='value'/>
+            <MetadataInteger name='expectation' value='0' containerField='value'/>
+            <MetadataString name='detail' value='&quot;of 5 stories about the kernel, &apos;as-reported&apos; explains the measured volume to +0.117 mm³: every op the kernel called pass did exactly what the tape says&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='bore-radius:b3_hole' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='2' containerField='value'/>
+            <MetadataDouble name='expectation' value='2' containerField='value'/>
+            <MetadataString name='detail' value='&quot;mean distance of 16 wall faces&apos; vertices to the intended axis; chordal spread 0.0001 mm&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='bore-radius:b4_hole' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='2' containerField='value'/>
+            <MetadataDouble name='expectation' value='2' containerField='value'/>
+            <MetadataString name='detail' value='&quot;mean distance of 16 wall faces&apos; vertices to the intended axis; chordal spread 0.0001 mm&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='fea-calibration' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='0.9846' containerField='value'/>
+            <MetadataDouble name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;100×10×10 cantilever, 10000 hex8 at h=1: tip -0.5762 vs -0.5852 mm&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='fea-equilibrium' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;C&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='600' containerField='value'/>
+            <MetadataString name='expectation' value='&quot;600&quot;' containerField='value'/>
+            <MetadataString name='detail' value='&quot;sum of support reactions (z) must cancel the applied load&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='safety-factor' containerField='value'>
+            <MetadataString name='status' value='&quot;pass&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;L&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='4.91' containerField='value'/>
+            <MetadataDouble name='expectation' value='2' containerField='value'/>
+            <MetadataString name='detail' value='&quot;yield 276 MPa / design stress 56.2 MPa = max(FE p99.5 48.0, hand 56.2). Singular peak 79 MPa at a re-entrant voxel corner is reported, not designed to. L: voxel FE + beam theory, not a certified analysis&quot;' containerField='value'/>
+          </MetadataSet>
+          <MetadataSet name='fea-vs-hand' containerField='value'>
+            <MetadataString name='status' value='&quot;fail&quot;' containerField='value'/>
+            <MetadataString name='grade' value='&quot;L&quot;' containerField='value'/>
+            <MetadataString name='source' value='&quot;x3d.cad hub&quot;' containerField='value'/>
+            <MetadataDouble name='value' value='1.77' containerField='value'/>
+            <MetadataDouble name='expectation' value='1' containerField='value'/>
+            <MetadataString name='detail' value='&quot;cantilever from the bolt line to the boss: hand δ 0.109 mm, σ 56.2 MPa; FE δmax 0.193 mm, σp99.5 48.0 MPa&quot;' containerField='value'/>
+          </MetadataSet>
+        </MetadataSet>
+        <MetadataSet name='readiness' containerField='value'>
+          <MetadataDouble name='score' value='98.676470588' containerField='value'/>
+          <MetadataDouble name='Kernel gate' value='1' containerField='value'/>
+          <MetadataDouble name='Thread integrity' value='1' containerField='value'/>
+          <MetadataDouble name='Intent fulfilled' value='1' containerField='value'/>
+          <MetadataDouble name='Evidence grade' value='0.911764706' containerField='value'/>
+          <MetadataDouble name='Manufacturability' value='1' containerField='value'/>
+          <MetadataDouble name='Structural margin' value='1' containerField='value'/>
+        </MetadataSet>
+      </MetadataSet>
+    </WorldInfo>
+    <Viewpoint DEF='VP_iso' description='Isometric' position='168 109.4 108' orientation='-0.590284 0.769274 0.244504 0.987861' centerOfRotation='40 7 -20'/>
+    <Viewpoint DEF='VP_top' description='Top (source +Z)' position='40 186.2 -20' orientation='1 0 0 -1.570796' centerOfRotation='40 7 -20'/>
+    <Viewpoint DEF='VP_front' description='Front (source -Y)' position='40 7 159.2' centerOfRotation='40 7 -20'/>
+    <Viewpoint DEF='VP_b3_hole' description='Bore b3_hole D4' position='20 135 -13' orientation='1 0 0 -1.570796' centerOfRotation='20 0 -13'/>
+    <Viewpoint DEF='VP_b4_hole' description='Bore b4_hole D4' position='20 135 -27' orientation='1 0 0 -1.570796' centerOfRotation='20 0 -27'/>
+    <NavigationInfo type='&quot;EXAMINE&quot; &quot;ANY&quot;' headlight='true'/>
+    <Background skyColor='0.035 0.043 0.058'/>
+    <CADLayer DEF='LAYER_plate' name='plate: part layer'>
+      <CADAssembly DEF='ASM_plate' name='Mounting plate 80x40x8 + boss + 2 holes'>
+        <CADPart DEF='PART_plate' name='plate' rotation='1 0 0 -1.570796'>
+          <MetadataSet name='x3dcad:part' containerField='metadata'>
+            <MetadataString name='material' value='&quot;Aluminium 6061-T6&quot;' containerField='value'/>
+            <MetadataDouble name='mass-g' value='69.60804683' containerField='value'/>
+            <MetadataString name='step' value='&quot;part.step&quot;' containerField='value'/>
+            <MetadataString name='step-sha256' value='&quot;b660009db84a4acb63ef7edbb4e8208828786704d4a7d787836162930b46e2ba&quot;' containerField='value'/>
+            <MetadataInteger name='faces' value='55' containerField='value'/>
+          </MetadataSet>
+          <CADFace DEF='F000' name='plane:8d2aa7b248ca6443'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;8d2aa7b248ca6443&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;plane&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b1_plate&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;b3_hole&quot; &quot;b4_hole&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='3' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='3174.8674' containerField='value'/>
+              <MetadataDouble name='normal' value='0 0 -1' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='69.95' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance DEF='APP_b1_plate'>
+                <PhysicalMaterial baseColor='0.604 0.651 0.698' metallic='0.85' roughness='0.38'/>
+              </Appearance>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 2 4 5 3 6 ... (30354 indices)'>
+                <Coordinate point='20 11 0 20 11 0 0 0 0 ... (10116 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F001' name='nurbs:32ce79aeebf922bd'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;32ce79aeebf922bd&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='30.98' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance DEF='APP_b4_hole'>
+                <PhysicalMaterial baseColor='0.788 0.42 0.796' metallic='0.85' roughness='0.38'/>
+              </Appearance>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 0 1 3 5 1 4 ... (2640 indices)'>
+                <Coordinate point='20 25 0 19.844 25.006 1.5 20 25 0 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F002' name='nurbs:15c2e692c8cc754c'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;15c2e692c8cc754c&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='30.98' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 0 1 3 5 1 4 ... (2640 indices)'>
+                <Coordinate point='19.234 25.152 0 19.092 25.218 1.5 19.234 25.152 0 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F003' name='nurbs:0da6c8a4a0a26ca7'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;0da6c8a4a0a26ca7&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='18.52' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 0 1 3 5 1 4 ... (2640 indices)'>
+                <Coordinate point='18.586 25.586 0 18.48 25.701 1.5 18.586 25.586 0 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F004' name='nurbs:7e89e02268b9c788'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;7e89e02268b9c788&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='18.52' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 0 1 3 5 1 4 ... (2640 indices)'>
+                <Coordinate point='18.152 26.235 0 18.098 26.382 1.5 18.152 26.235 0 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F005' name='nurbs:5028f37f82da5630'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;5028f37f82da5630&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='19.77' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 0 1 3 5 1 4 ... (2640 indices)'>
+                <Coordinate point='18 27 0 18.006 27.156 1.5 18 27 0 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F006' name='nurbs:9101302686cbe073'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;9101302686cbe073&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='19.77' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 5 4 3 7 6 1 ... (2640 indices)'>
+                <Coordinate point='18.586 28.414 8 18.586 28.414 0 18.48 28.299 4 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F007' name='nurbs:398c81f2d6ce6b16'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;398c81f2d6ce6b16&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='34.57' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 5 4 3 7 6 1 ... (2640 indices)'>
+                <Coordinate point='19.235 28.848 8 19.235 28.848 0 19.092 28.782 4 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F008' name='nurbs:86c529b26a2a9d54'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;86c529b26a2a9d54&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='34.57' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='20 29 8 20 29 8 19.844 28.994 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F009' name='nurbs:ee27dcc17c7e149f'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;ee27dcc17c7e149f&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='42.46' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='20.765 28.848 8 20.765 28.848 8 20.618 28.902 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F010' name='nurbs:681d53569d863c96'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;681d53569d863c96&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='42.46' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 0 1 3 5 1 4 ... (2640 indices)'>
+                <Coordinate point='20.766 28.848 0 20.908 28.782 1.5 20.766 28.848 0 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F011' name='nurbs:fb527ed695698f0b'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;fb527ed695698f0b&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='69.96' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='21.848 27.766 8 21.848 27.765 8 21.782 27.908 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F012' name='nurbs:87166a4530738881'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;87166a4530738881&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='69.96' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 0 1 3 5 1 4 ... (2640 indices)'>
+                <Coordinate point='21.848 27.765 0 21.902 27.618 1.5 21.848 27.765 0 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F013' name='nurbs:4df8bb900813ef64'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;4df8bb900813ef64&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='69.95' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='21.848 26.235 8 21.848 26.235 8 21.902 26.382 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F014' name='nurbs:896d430c7072401d'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;896d430c7072401d&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='69.95' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='21.414 25.586 8 21.414 25.586 8 21.52 25.701 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F015' name='nurbs:97983ab7e55418fd'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;97983ab7e55418fd&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='40.01' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 5 4 3 7 6 1 ... (2640 indices)'>
+                <Coordinate point='20.765 25.152 8 20.765 25.152 0 20.908 25.218 4 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F016' name='nurbs:cda18ac0c0c5be54'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;cda18ac0c0c5be54&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b4_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='40.01' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b4_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 4 1 3 0 1 4 ... (2640 indices)'>
+                <Coordinate point='20.765 25.152 0 20.618 25.098 1.5 20.765 25.152 0 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F017' name='plane:ba33408b588dfdc6'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;ba33408b588dfdc6&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;plane&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b1_plate&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;b2_boss&quot; &quot;b3_hole&quot; &quot;b4_hole&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='4' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='3111.2513' containerField='value'/>
+              <MetadataDouble name='normal' value='0 0 1' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='69.96' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b1_plate'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 1 3 2 3 4 2 ... (36024 indices)'>
+                <Coordinate point='60 15.5 8 59.992 15.5 8 80 0 8 ... (12004 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F018' name='nurbs:67b8dbd1df4d49e5'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;67b8dbd1df4d49e5&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='12.82' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance DEF='APP_b2_boss'>
+                <PhysicalMaterial baseColor='0.878 0.643 0.345' metallic='0.85' roughness='0.38'/>
+              </Appearance>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 1 3 2 4 5 2 ... (2412 indices)'>
+                <Coordinate point='60 15.5 8 60.008 15.5 8 60.146 15.502 8.562 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F019' name='nurbs:4564250a0b83d77c'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;4564250a0b83d77c&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='13.32' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 4 5 6 7 8 ... (2412 indices)'>
+                <Coordinate point='58.978 15.618 9.125 58.978 15.618 9.312 58.834 15.654 9.312 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F020' name='nurbs:854a6021072baee2'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;854a6021072baee2&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='18.37' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 4 2 5 6 2 ... (2412 indices)'>
+                <Coordinate point='56.818 16.818 8 56.824 16.812 8 56.923 16.716 8.562 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F021' name='nurbs:7c3222116ee8a5cf'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;7c3222116ee8a5cf&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='18.37' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 1 3 2 4 5 2 ... (2412 indices)'>
+                <Coordinate point='55.846 18.27 8 55.846 18.27 8 55.901 18.144 8.562 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F022' name='nurbs:9669f40d6e4fe2a9'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;9669f40d6e4fe2a9&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='12.97' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 1 3 2 4 0 2 ... (2412 indices)'>
+                <Coordinate point='55.5 19.991 8 55.5 19.991 8 55.502 19.854 8.562 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F023' name='nurbs:4a8b52f536b22cb7'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;4a8b52f536b22cb7&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='12.97' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 4 2 4 5 2 ... (2412 indices)'>
+                <Coordinate point='55.839 21.714 8 55.839 21.714 8 55.789 21.586 8.562 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F024' name='nurbs:e30a66706312bd86'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;e30a66706312bd86&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='18.37' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 4 2 4 5 2 ... (2412 indices)'>
+                <Coordinate point='56.812 23.176 8 56.812 23.176 8 56.716 23.077 8.562 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F025' name='nurbs:7495fcf1b4508f40'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;7495fcf1b4508f40&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='18.37' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 4 2 5 3 2 ... (2412 indices)'>
+                <Coordinate point='58.278 24.158 8 58.27 24.154 8 58.144 24.099 8.562 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F026' name='nurbs:1a66ae87800167e2'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;1a66ae87800167e2&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='13.32' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 4 2 1 3 2 ... (2412 indices)'>
+                <Coordinate point='60 24.5 8 59.992 24.5 8 59.854 24.498 8.562 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F027' name='nurbs:26572bafd6837e90'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;26572bafd6837e90&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='12.82' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 1 3 2 4 5 2 ... (2412 indices)'>
+                <Coordinate point='61.722 24.158 8 61.714 24.161 8 61.586 24.211 8.562 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F028' name='nurbs:bcc3045f14e6e303'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;bcc3045f14e6e303&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='18.37' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 4 2 5 6 2 ... (2412 indices)'>
+                <Coordinate point='63.176 23.188 8 63.176 23.188 8 63.077 23.284 8.562 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F029' name='nurbs:11c2543f325258cf'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;11c2543f325258cf&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='18.37' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 1 3 2 3 4 2 ... (2412 indices)'>
+                <Coordinate point='64.158 21.722 8 64.154 21.73 8 64.099 21.856 8.562 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F030' name='nurbs:5f574e66d45f942b'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;5f574e66d45f942b&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='12.97' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 4 5 6 7 8 ... (2412 indices)'>
+                <Coordinate point='64.44 20.733 9.125 64.44 20.733 9.312 64.462 20.586 9.312 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F031' name='nurbs:253edbe645d491d5'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;253edbe645d491d5&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='12.97' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 1 3 4 5 6 4 ... (2412 indices)'>
+                <Coordinate point='64.158 18.278 14 64.158 18.278 8 64.211 18.414 11 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F032' name='nurbs:307ea244480f1472'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;307ea244480f1472&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='18.37' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 4 5 6 7 8 ... (2412 indices)'>
+                <Coordinate point='63.89 17.738 8 63.898 17.751 8.188 63.888 17.735 8 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F033' name='nurbs:51372a473616f763'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;51372a473616f763&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='10.6024' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='18.37' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 4 5 6 7 8 ... (2412 indices)'>
+                <Coordinate point='62.5 16.258 9.125 62.5 16.258 8.938 62.622 16.343 8.938 ... (465 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F034' name='plane:cb9dc795cae057c9'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;cb9dc795cae057c9&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;plane&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b2_boss&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='63.5151' containerField='value'/>
+              <MetadataDouble name='normal' value='0 0 1' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='18.37' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b2_boss'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 4 1 1 4 2 ... (186 indices)'>
+                <Coordinate point='60 15.5 14 60.44 15.522 14 59.56 15.522 14 ... (64 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F035' name='plane:71ec726dc300cbce'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;71ec726dc300cbce&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;plane&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b1_plate&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='320' containerField='value'/>
+              <MetadataDouble name='normal' value='-1 0 0' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='0.03' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b1_plate'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 1 0'>
+                <Coordinate point='0 0 8 0 40 0 0 0 0 0 40 8'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F036' name='plane:5ace82d63a364145'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;5ace82d63a364145&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;plane&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b1_plate&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='640' containerField='value'/>
+              <MetadataDouble name='normal' value='0 -1 0' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='0.03' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b1_plate'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 1 0'>
+                <Coordinate point='80 0 8 0 0 0 80 0 0 0 0 8'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F037' name='plane:c92ec986ce4cbbab'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;c92ec986ce4cbbab&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;plane&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b1_plate&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='320' containerField='value'/>
+              <MetadataDouble name='normal' value='1 0 0' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='0.02' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b1_plate'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 1 0'>
+                <Coordinate point='80 40 8 80 0 0 80 40 0 80 0 8'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F038' name='plane:a4d66aa4708f858b'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;a4d66aa4708f858b&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;plane&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b1_plate&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='640' containerField='value'/>
+              <MetadataDouble name='normal' value='0 1 0' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='0.03' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b1_plate'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='0 1 2 3 1 0'>
+                <Coordinate point='0 40 8 80 40 0 0 40 0 80 40 8'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F039' name='nurbs:1242613eecbd2e69'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;1242613eecbd2e69&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='42.46' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance DEF='APP_b3_hole'>
+                <PhysicalMaterial baseColor='0.31 0.702 0.749' metallic='0.85' roughness='0.38'/>
+              </Appearance>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='20 11 8 20 11 8 20.156 11.006 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F040' name='nurbs:d2ec66a32163ef3a'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;d2ec66a32163ef3a&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='42.46' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='20.766 11.152 8 20.765 11.152 8 20.908 11.218 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F041' name='nurbs:181269286753afa8'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;181269286753afa8&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='69.96' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='21.414 11.586 8 21.414 11.586 8 21.52 11.701 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F042' name='nurbs:5104de5f248b8761'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;5104de5f248b8761&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='69.96' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 5 4 3 7 6 1 ... (2640 indices)'>
+                <Coordinate point='21.848 12.235 8 21.848 12.235 0 21.902 12.382 4 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F043' name='nurbs:60a9f7c3cf3b8882'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;60a9f7c3cf3b8882&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='69.96' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='22 13 8 22 13 8 21.994 13.156 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F044' name='nurbs:586e087fc590a222'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;586e087fc590a222&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='69.95' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 0 1 3 3 1 4 ... (2640 indices)'>
+                <Coordinate point='21.414 14.414 0 21.52 14.299 1.5 21.414 14.414 0 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F045' name='nurbs:511f1b5435b5110e'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;511f1b5435b5110e&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='40.01' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 5 4 3 7 6 1 ... (2640 indices)'>
+                <Coordinate point='21.414 14.414 8 21.414 14.414 0 21.299 14.52 4 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F046' name='nurbs:d0e2249193bfcb17'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;d0e2249193bfcb17&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='40.01' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='20.765 14.848 8 20.765 14.848 8 20.618 14.902 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F047' name='nurbs:5b8ec5dcf59ebae3'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;5b8ec5dcf59ebae3&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='40.01' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 5 4 3 7 6 1 ... (2640 indices)'>
+                <Coordinate point='20 15 8 20 15 0 19.844 14.994 4 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F048' name='nurbs:1c1281d72c6895ea'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;1c1281d72c6895ea&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='30.98' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 5 4 3 7 6 1 ... (2640 indices)'>
+                <Coordinate point='19.235 14.848 8 19.235 14.848 0 19.092 14.782 4 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F049' name='nurbs:a08833d1e3bbedaf'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;a08833d1e3bbedaf&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='18.52' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='18.586 14.414 8 18.586 14.414 8 18.48 14.299 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F050' name='nurbs:fbc6f0df69fd39de'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;fbc6f0df69fd39de&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='19.77' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 0 1 3 5 1 4 ... (2640 indices)'>
+                <Coordinate point='18 13 0 18.006 13.156 1.5 18 13 0 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F051' name='nurbs:101ebeacc7cd558c'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;101ebeacc7cd558c&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='19.77' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 0 1 3 5 1 4 ... (2640 indices)'>
+                <Coordinate point='18.152 12.235 0 18.098 12.382 1.5 18.152 12.235 0 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F052' name='nurbs:9076f08c0a0cabec'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;9076f08c0a0cabec&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='19.77' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 4 1 3 6 1 5 ... (2640 indices)'>
+                <Coordinate point='18.586 11.586 0 18.48 11.701 1.5 18.586 11.586 0 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F053' name='nurbs:e3bb9ed41ba26b4a'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;e3bb9ed41ba26b4a&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='34.57' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='18.586 11.586 8 18.586 11.586 8 18.701 11.48 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+          <CADFace DEF='F054' name='nurbs:76ad66a60bdd887c'>
+            <MetadataSet name='x3dcad:face' containerField='metadata'>
+              <MetadataString name='carrier' value='&quot;76ad66a60bdd887c&quot;' containerField='value'/>
+              <MetadataString name='kind' value='&quot;nurbs&quot;' containerField='value'/>
+              <MetadataString name='born-of' value='&quot;b3_hole&quot;' containerField='value'/>
+              <MetadataString name='touched-by' value='&quot;none&quot;' containerField='value'/>
+              <MetadataInteger name='loops' value='1' containerField='value'/>
+              <MetadataBoolean name='orientation-repaired' value='false' containerField='value'/>
+              <MetadataDouble name='area-mm2' value='6.2817' containerField='value'/>
+              <MetadataString name='normal' value='&quot;curved&quot;' containerField='value'/>
+              <MetadataDouble name='vonmises-max-MPa' value='34.57' containerField='value'/>
+            </MetadataSet>
+            <Shape containerField='shape'>
+              <Appearance USE='APP_b3_hole'/>
+              <IndexedTriangleSet solid='true' normalPerVertex='false' index='2 1 0 2 4 3 7 6 5 ... (2640 indices)'>
+                <Coordinate point='19.235 11.152 8 19.235 11.152 8 19.382 11.098 6.5 ... (758 points)'/>
+              </IndexedTriangleSet>
+            </Shape>
+          </CADFace>
+        </CADPart>
+      </CADAssembly>
+    </CADLayer>
+  </Scene>
+</X3D>

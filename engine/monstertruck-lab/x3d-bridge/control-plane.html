@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>X3D BRIDGE CONTROL PLANE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --bg:#06080b; --bg2:#0b0f14; --line:#1b2733; --line2:#243546;
+    --ink:#c8d6e5; --dim:#5f7d97; --faint:#39505f;
+    --pass:#4ade80; --fail:#ff3b30; --err:#ff8a3d; --notrun:#7a8fa3; --defer:#fbbf24;
+    --c:#4ade80; --l:#7dd3fc; --s:#c084fc;
+    --accent:#22d3ee; --warn:#fbbf24;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:11px;line-height:1.45}
+  body{display:grid;grid-template-columns:270px 1fr 340px;grid-template-rows:34px 1fr 26px;height:100vh;overflow:hidden}
+  a{color:var(--accent);text-decoration:none}
+  .chrome{border:1px solid var(--line);background:linear-gradient(180deg,#0a0f15,#070a0e)}
+  /* ---------- top bar ---------- */
+  #topbar{grid-column:1/-1;display:flex;align-items:center;gap:0;border-bottom:1px solid var(--line2);background:#04070a;padding:0 8px;overflow:hidden}
+  #topbar .brand{font-weight:700;letter-spacing:.14em;color:var(--accent);padding-right:12px;white-space:nowrap}
+  #topbar .brand b{color:#fff}
+  .tb{padding:0 9px;border-left:1px solid var(--line);height:100%;display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--dim)}
+  .tb b{color:var(--ink);font-weight:600}
+  .tb.grow{flex:1;justify-content:flex-end;border-left:none}
+  #led{width:8px;height:8px;border-radius:50%;background:var(--fail);box-shadow:0 0 8px currentColor;color:var(--fail)}
+  #led.ok{background:var(--pass);color:var(--pass)}
+  /* ---------- left rail ---------- */
+  #rail{grid-row:2;overflow-y:auto;border-right:1px solid var(--line2);background:var(--bg2)}
+  .sec{border-bottom:1px solid var(--line)}
+  .sec>h3{margin:0;padding:5px 8px;font-size:10px;letter-spacing:.13em;color:var(--dim);background:#080d13;display:flex;justify-content:space-between;cursor:pointer;user-select:none}
+  .sec>h3:hover{color:var(--accent)}
+  .sec>h3 .n{color:var(--faint)}
+  .sec .body{padding:6px 8px}
+  .op{display:grid;grid-template-columns:14px 1fr;gap:5px;padding:3px 4px;border-radius:2px;cursor:pointer;border-left:2px solid transparent}
+  .op:hover{background:#0e1721;border-left-color:var(--accent)}
+  .op.sel{background:#0f1d29;border-left-color:var(--accent)}
+  .op .dot{width:7px;height:7px;border-radius:50%;margin-top:4px}
+  .op .id{color:var(--ink);font-weight:600}
+  .op .meta{color:var(--faint);font-size:10px}
+  .op .num{color:var(--dim);float:right;font-size:10px}
+  .kv{display:flex;justify-content:space-between;gap:8px;padding:1px 0;border-bottom:1px dotted #131c25}
+  .kv span:first-child{color:var(--dim)}
+  .kv span:last-child{color:var(--ink);text-align:right}
+  .bar{height:4px;background:#0f1a24;border-radius:2px;overflow:hidden;margin-top:3px}
+  .bar>i{display:block;height:100%}
+  /* ---------- center ---------- */
+  #center{grid-row:2;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#0c141d 0%,#05080c 70%)}
+  #gl{display:block;width:100%;height:100%;cursor:grab}
+  #gl.drag{cursor:grabbing}
+  .overlay{position:absolute;pointer-events:none;font-size:10px;color:var(--dim)}
+  #hudTL{top:8px;left:8px}
+  #hudTR{top:8px;right:8px;text-align:right}
+  #hudBL{bottom:8px;left:8px}
+  #hudBR{bottom:8px;right:8px;text-align:right}
+  .box{pointer-events:auto;background:rgba(4,8,12,.82);border:1px solid var(--line2);padding:5px 7px;backdrop-filter:blur(3px)}
+  .box h4{margin:0 0 3px;font-size:9px;letter-spacing:.14em;color:var(--faint);font-weight:600}
+  .box .v{color:var(--ink)}
+  .tick{color:var(--pass)} .cross{color:var(--fail)}
+  #filmstrip{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:4px;align-items:flex-end}
+  .fr{flex:1;height:34px;border:1px solid var(--line2);background:#080d13;position:relative;cursor:pointer;overflow:hidden}
+  .fr>i{position:absolute;left:0;right:0;bottom:0;opacity:.85}
+  .fr>span{position:absolute;left:3px;top:1px;font-size:9px;color:var(--ink);text-shadow:0 0 4px #000}
+  .fr:hover{border-color:var(--accent)}
+  .fr.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  /* ---------- right ---------- */
+  #right{grid-row:2;overflow-y:auto;border-left:1px solid var(--line2);background:var(--bg2)}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:9px;letter-spacing:.1em;color:var(--faint);font-weight:600;padding:3px 6px;border-bottom:1px solid var(--line);background:#080d13;position:sticky;top:0}
+  td{padding:2px 6px;border-bottom:1px dotted #131c25;vertical-align:top}
+  tr:hover td{background:#0e1721}
+  .g{font-weight:700;padding:0 3px;border-radius:2px}
+  .gC{color:#04140a;background:var(--c)} .gL{color:#041018;background:var(--l)} .gS{color:#140818;background:var(--s)}
+  .st-pass{color:var(--pass)} .st-fail{color:var(--fail)} .st-error{color:var(--err)}
+  .st-not_run{color:var(--notrun)} .st-deferred{color:var(--defer)}
+  .pill{display:inline-block;padding:0 4px;border:1px solid var(--line2);border-radius:8px;font-size:9px;color:var(--dim)}
+  .pill.hot{border-color:var(--fail);color:var(--fail)}
+  /* ---------- bottom ---------- */
+  #statusbar{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 8px;border-top:1px solid var(--line2);background:#04070a;color:var(--faint);font-size:10px;overflow:hidden;white-space:nowrap}
+  #statusbar b{color:var(--dim);font-weight:400}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-track{background:#060a0e}
+  ::-webkit-scrollbar-thumb{background:#1d2c3a;border-radius:4px}
+  ::-webkit-scrollbar-thumb:hover{background:#2b4152}
+  .note{color:var(--warn)}
+  .fine{color:var(--faint);font-size:10px}
+  details summary{cursor:pointer;color:var(--dim);outline:none}
+  details[open] summary{color:var(--accent)}
+  code{background:#0d151d;padding:0 3px;border-radius:2px;color:#a5d6ff}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div class="brand">X3D <b>↔</b> MONSTERTRUCK</div>
+  <div class="tb">profile <b id="t-profile">—</b></div>
+  <div class="tb">subject <b id="t-subject">—</b></div>
+  <div class="tb">ops <b id="t-ops">—</b></div>
+  <div class="tb">faces <b id="t-faces">—</b></div>
+  <div class="tb">tris <b id="t-tris">—</b></div>
+  <div class="tb">claims <b id="t-claims">—</b></div>
+  <div class="tb"><span id="t-gate" class="pill">gate —</span></div>
+  <div class="tb grow"><span id="t-state">NO DATA</span><span id="led"></span></div>
+</div>
+
+<aside id="rail">
+  <div class="sec"><h3>INSTRUCTION TAPE <span class="n" id="r-tape-n"></span></h3><div class="body" id="r-tape"></div></div>
+  <div class="sec"><h3>PROVENANCE</h3><div class="body" id="r-prov"></div></div>
+  <div class="sec"><h3>BOUNDING BOX</h3><div class="body" id="r-bbox"></div></div>
+  <div class="sec"><h3>ENVELOPE (measured, not hoped)</h3><div class="body" id="r-env"></div></div>
+  <div class="sec"><h3>FAILURE MODES TO EXPECT</h3><div class="body" id="r-traps"></div></div>
+  <div class="sec"><h3>REFUSALS</h3><div class="body" id="r-refusals"></div></div>
+  <div class="sec"><h3>LIMITATIONS (what this did not see)</h3><div class="body" id="r-limits"></div></div>
+</aside>
+
+<main id="center">
+  <canvas id="gl"></canvas>
+  <div class="overlay box" id="hudTL">
+    <h4>VIEWPORT</h4>
+    <div>drag = orbit · wheel = zoom · shift-drag = pan</div>
+    <div>R = reset · W = wireframe · E = edges · A = areas</div>
+    <div class="fine" id="hud-view">yaw 0.6 pitch 0.5</div>
+  </div>
+  <div class="overlay box" id="hudTR">
+    <h4>SELECTED</h4>
+    <div id="hud-sel" class="fine">click an op in the tape</div>
+  </div>
+  <div class="overlay box" id="hudBL">
+    <h4>AREA WITNESS</h4>
+    <div id="hud-area" class="fine">—</div>
+  </div>
+  <div class="overlay box" id="hudBR">
+    <h4>RENDER</h4>
+    <div class="fine" id="hud-render">software painter · no library</div>
+  </div>
+  <div id="filmstrip"></div>
+</main>
+
+<aside id="right">
+  <div class="sec" id="sec-gate"><h3>GATE <span id="r-gate-n" class="n"></span></h3><div class="body" id="r-gate"></div></div>
+  <div class="sec"><h3>CLAIMS — <span class="g gC">C</span> measured <span class="g gL">L</span> read <span class="g gS">S</span> suspected</h3>
+    <table><thead><tr><th>witness</th><th>g</th><th>status</th><th>value / expectation</th><th>instrument</th></tr></thead>
+    <tbody id="r-claims"></tbody></table>
+  </div>
+  <div class="sec"><h3>STEP LEDGER</h3>
+    <table><thead><tr><th>op</th><th>kind</th><th>status</th><th>faces</th><th>search</th><th>ms</th></tr></thead>
+    <tbody id="r-steps"></tbody></table>
+  </div>
+  <div class="sec"><h3>LOSS RECEIPT — monstertruck → X3D <span id="r-loss-n" class="n"></span></h3>
+    <table><thead><tr><th>property</th><th></th><th>g</th><th>note</th></tr></thead>
+    <tbody id="r-loss"></tbody></table>
+  </div>
+  <div class="sec"><h3>THE LOOP, STATED PLAINLY</h3><div class="body fine" style="padding:8px">
+    <p style="margin:0 0 6px"><b>1.</b> Edit <code>src/bridge.x3d</code> — the tape is a list of <code>MetadataSet name='op'</code> nodes. Every number is a millimetre.</p>
+    <p style="margin:0 0 6px"><b>2.</b> <code>x3d-bridge run src/bridge.x3d out/</code> parses the tape, checks it against the op vocabulary, executes it on the B-rep kernel.</p>
+    <p style="margin:0 0 6px"><b>3.</b> Every boolean that changes material produces an <b>area witness</b>: projected area on the plane the cut opens onto, compared against a closed form. Exact arithmetic, no winding, no volume.</p>
+    <p style="margin:0 0 6px"><b>4.</b> The bridge writes <code>out/bridge.x3d</code> back — tape + geometry + HUD + claims — and re-parses <i>its own output</i> to prove the loop closes.</p>
+    <p style="margin:0"><b>5.</b> Nothing here is graded <span class="g gC">C</span> unless a named instrument ran. This page reads the JSON those instruments wrote; it never invents a number.</p>
+  </div></div>
+  <div class="sec"><h3>RENDER FALLBACK (Loom law 40)</h3><div class="body fine">
+    This page is a <b>fallback viewport</b>. It draws the same mesh with a hand-written painter's algorithm so the control plane works with no network and no X3D browser.
+    The reviewable artefact is <code>out/bridge.x3d</code>: open it in X_ITE or any v4 host to see the billed experience (Billboard HUD, turntable, filmstrip, probe plane).
+    A review made on this fallback is not a review of that.
+  </div></div>
+</aside>
+
+<div id="statusbar">
+  <span><b>file</b> <span id="s-file">—</span></span>
+  <span><b>tess</b> <span id="s-tess">—</span></span>
+  <span><b>wall</b> <span id="s-wall">—</span></span>
+  <span><b>loop</b> <span id="s-loop">—</span></span>
+  <span><b>hint</b> <span id="s-hint">edit the tape, re-run the bridge, reload this page</span></span>
+</div>
+
+<script>
+"use strict";
+/* ============================================================================
+   X3D BRIDGE CONTROL PLANE — the fallback viewport.
+   No libraries. No network. Every number on this page comes from out/run.json,
+   which the Rust bridge wrote after a named instrument ran. If a value is
+   missing, it prints as an em dash rather than a guess.
+   ========================================================================== */
+
+const STATE_COLOUR = {
+  pass:"#4ade80", fail:"#ff3b30", error:"#ff8a3d",
+  not_run:"#7a8fa3", not_applicable:"#5a6b7a", deferred:"#fbbf24"
+};
+const GRADE_COLOUR = { C:"#4ade80", L:"#7dd3fc", S:"#c084fc" };
+
+let DATA = null, MESH = null, MODEL = null;
+let sel = null;
+
+/* ---------- number formatting: never invent, always mark a guess ---------- */
+const f = (x, d=2) => (x === null || x === undefined || Number.isNaN(x)) ? "—" : (+x).toFixed(d);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stCls = s => "st-" + String(s||"not_run");
+
+/* ============================== LOADING ================================== */
+async function load() {
+  const setState = (t, ok) => {
+    document.getElementById("t-state").textContent = t;
+    document.getElementById("led").className = ok ? "ok" : "";
+  };
+  try {
+    const [run, mesh] = await Promise.all([
+      fetch("run.json", {cache:"no-store"}).then(r => { if(!r.ok) throw new Error("run.json "+r.status); return r.json(); }),
+      fetch("mesh.json", {cache:"no-store"}).then(r => { if(!r.ok) return null; return r.json(); })
+    ]);
+    DATA = run; MESH = mesh;
+    setState("LIVE", true);
+  } catch (e) {
+    setState("NO DATA — " + e.message, false);
+    document.getElementById("r-claims").innerHTML =
+      '<tr><td colspan="5" class="st-error">Could not load run.json. Serve this directory over HTTP ' +
+      '(<code>python3 -m http.server</code>) — a file:// page cannot fetch its own neighbours.</td></tr>';
+    demo();
+    return;
+  }
+  buildMeshModel();
+  renderAll();
+}
+
+/* The embedded demo keeps the page legible when there is no server: it says so. */
+function demo() {
+  DATA = {
+    schema:"mlab.bridge/1 (DEMO — every number below is a stand-in, grade S)",
+    profile:"x3d-bridge/v1", subject:"fnv:demo", title:"demo",
+    tess:0.05, triangles:0, verts:0, wall_ms:0,
+    loom:{ claims:[{witness:"SAMPLE", grade:"S", status:"not_run", instrument:null, value:null, expectation:null, detail:"served without a bridge run"}],
+           refusals:[], limitations:["This is the demo shell. Run the bridge to fill it."], counts:{C:0,L:0,S:1} },
+    steps:[], ops:[]
+  };
+  renderAll();
+}
+
+/* ============================== THE MESH ================================= */
+/* A lattice of splats would be fake; this is the real tessellation. If mesh.json
+   is missing we draw the part as a proportioned block and SAY SO. */
+function buildMeshModel() {
+  if (!MESH || !MESH.pos || !MESH.idx || !MESH.idx.length) { MODEL = null; return; }
+  const P = MESH.pos, I = MESH.idx;
+  const pos = new Float32Array(P.length*3);
+  let lo=[1e30,1e30,1e30], hi=[-1e30,-1e30,-1e30];
+  for (let i=0;i<P.length;i++){
+    pos[i*3]=P[i][0]; pos[i*3+1]=P[i][1]; pos[i*3+2]=P[i][2];
+    for(let k=0;k<3;k++){ if(P[i][k]<lo[k])lo[k]=P[i][k]; if(P[i][k]>hi[k])hi[k]=P[i][k]; }
+  }
+  const idx = new Uint32Array(I.length);
+  for (let i=0;i<I.length;i++) idx[i]=I[i];
+  // face normals per triangle, for painter's algorithm + flat shading
+  const ntri = idx.length/3;
+  const nrm = new Float32Array(ntri*3), cen = new Float32Array(ntri*3), area = new Float32Array(ntri);
+  for (let t=0;t<ntri;t++){
+    const a=idx[t*3]*3,b=idx[t*3+1]*3,c=idx[t*3+2]*3;
+    const ux=pos[b]-pos[a], uy=pos[b+1]-pos[a+1], uz=pos[b+2]-pos[a+2];
+    const vx=pos[c]-pos[a], vy=pos[c+1]-pos[a+1], vz=pos[c+2]-pos[a+2];
+    let nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
+    const L=Math.hypot(nx,ny,nz)||1; nx/=L; ny/=L; nz/=L;
+    nrm[t*3]=nx; nrm[t*3+1]=ny; nrm[t*3+2]=nz;
+    cen[t*3]=(pos[a]+pos[b]+pos[c])/3; cen[t*3+1]=(pos[a+1]+pos[b+1]+pos[c+1])/3; cen[t*3+2]=(pos[a+2]+pos[b+2]+pos[c+2])/3;
+    area[t]=L/2;
+  }
+  MODEL = {pos, idx, nrm, cen, area, ntri, lo, hi};
+}
+
+/* ============================== CAMERA =================================== */
+const cam = { yaw:0.72, pitch:0.52, dist:1.0, target:[0,0,0], zoom:1 };
+let wireframe=false, showEdges=true, showAreas=false, spin=false;
+
+function resetCam(){
+  if(!MODEL) return;
+  const c=[0,1,2].map(k=>(MODEL.lo[k]+MODEL.hi[k])/2);
+  const d=Math.hypot(MODEL.hi[0]-MODEL.lo[0],MODEL.hi[1]-MODEL.lo[1],MODEL.hi[2]-MODEL.lo[2]);
+  cam.target=c; cam.dist=d*1.9; cam.zoom=1; cam.yaw=0.72; cam.pitch=0.52;
+}
+
+/* ============================== RENDER =================================== */
+const cvs = document.getElementById("gl");
+const ctx = cvs.getContext("2d");
+let DPR = 1;
+
+function resize(){
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  const r = cvs.getBoundingClientRect();
+  cvs.width = Math.max(2, Math.floor(r.width*DPR));
+  cvs.height= Math.max(2, Math.floor(r.height*DPR));
+}
+window.addEventListener("resize", ()=>{ resize(); draw(); });
+
+function project(p){
+  // yaw about Y, then pitch about X, orthographic — a CAD view, not a camera
+  const [tx,ty,tz]=cam.target;
+  let x=p[0]-tx, y=p[1]-ty, z=p[2]-tz;
+  const cy=Math.cos(cam.yaw), sy=Math.sin(cam.yaw);
+  let x1= x*cy - z*sy, z1= x*sy + z*cy;
+  const cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch);
+  let y1= y*cp - z1*sp, z2= y*sp + z1*cp;
+  const s = (Math.min(cvs.width,cvs.height)*0.62) / (cam.dist/cam.zoom);
+  return [cvs.width/2 + x1*s, cvs.height/2 - y1*s, z2, s];
+}
+
+let frameCount=0, lastFpsT=performance.now(), fps=0;
+
+function draw(){
+  if(!MODEL){ drawEmpty(); return; }
+  const W=cvs.width, H=cvs.height;
+  ctx.clearRect(0,0,W,H);
+  // reference grid on z = lo.z
+  drawGrid();
+  const order = [];
+  for(let t=0;t<MODEL.ntri;t++){
+    const cx=MODEL.cen[t*3], cy=MODEL.cen[t*3+1], cz=MODEL.cen[t*3+2];
+    const [sx,sy,depth]=project([cx,cy,cz]);
+    order.push([depth,t,sx,sy]);
+  }
+  order.sort((a,b)=>a[0]-b[0]);
+
+  const light=[0.42,0.72,0.55];
+  const base=[0.55,0.60,0.68];
+  if(!wireframe){
+    for(const [,t] of order){
+      const a=MODEL.idx[t*3], b=MODEL.idx[t*3+1], c=MODEL.idx[t*3+2];
+      const P0=project([MODEL.pos[a*3],MODEL.pos[a*3+1],MODEL.pos[a*3+2]]);
+      const P1=project([MODEL.pos[b*3],MODEL.pos[b*3+1],MODEL.pos[b*3+2]]);
+      const P2=project([MODEL.pos[c*3],MODEL.pos[c*3+1],MODEL.pos[c*3+2]]);
+      let nx=MODEL.nrm[t*3],ny=MODEL.nrm[t*3+1],nz=MODEL.nrm[t*3+2];
+      // rotate the normal into view space for shading
+      const cyw=Math.cos(cam.yaw), syw=Math.sin(cam.yaw);
+      let vx=nx*cyw-nz*syw, vz=nx*syw+nz*cyw;
+      const cpp=Math.cos(cam.pitch), spp=Math.sin(cam.pitch);
+      let vy=ny*cpp-vz*spp, vzz=ny*spp+vz*cpp;
+      let lam=Math.abs(vx*light[0]+vy*light[1]+vzz*light[2]);
+      lam=0.28+0.72*Math.pow(lam,0.9);
+      const r=Math.round(255*base[0]*lam), g=Math.round(255*base[1]*lam), bl=Math.round(255*base[2]*lam);
+      ctx.fillStyle=`rgb(${r},${g},${bl})`;
+      ctx.beginPath(); ctx.moveTo(P0[0],P0[1]); ctx.lineTo(P1[0],P1[1]); ctx.lineTo(P2[0],P2[1]); ctx.closePath(); ctx.fill();
+    }
+  }
+  if(showEdges || wireframe){
+    // silhouette-ish: edges whose two adjacent triangles face opposite the view
+    ctx.strokeStyle = wireframe ? "rgba(34,211,238,0.30)" : "rgba(34,211,238,0.55)";
+    ctx.lineWidth = Math.max(1, DPR*0.6);
+    const edgeMap=new Map();
+    for(let t=0;t<MODEL.ntri;t++){
+      const tri=[MODEL.idx[t*3],MODEL.idx[t*3+1],MODEL.idx[t*3+2]];
+      for(let e=0;e<3;e++){
+        const a=tri[e], b=tri[(e+1)%3];
+        const k = a<b ? a+":"+b : b+":"+a;
+        if(edgeMap.has(k)) edgeMap.get(k).push(t); else edgeMap.set(k,[t]);
+      }
+    }
+    ctx.beginPath();
+    let drawn=0;
+    for(const [k,ts] of edgeMap){
+      if(ts.length!==2) continue;
+      const n0=MODEL.nrm[ts[0]*3], n1=MODEL.nrm[ts[1]*3];
+      const d0=MODEL.nrm[ts[0]*3+2], d1=MODEL.nrm[ts[1]*3+2];
+      if(Math.abs(n0-n1) < 0.02 && !wireframe) continue;   // smooth edge, skip
+      if(drawn++>6000) break;
+      const [a,b]=k.split(":").map(Number);
+      const P0=project([MODEL.pos[a*3],MODEL.pos[a*3+1],MODEL.pos[a*3+2]]);
+      const P1=project([MODEL.pos[b*3],MODEL.pos[b*3+1],MODEL.pos[b*3+2]]);
+      ctx.moveTo(P0[0],P0[1]); ctx.lineTo(P1[0],P1[1]);
+    }
+    ctx.stroke();
+  }
+  if(showAreas) drawAreaOverlay();
+  drawAxes();
+  frameCount++;
+  const now=performance.now();
+  if(now-lastFpsT>500){ fps=frameCount*1000/(now-lastFpsT); frameCount=0; lastFpsT=now; }
+  document.getElementById("hud-render").innerHTML =
+    `software painter · ${MODEL.ntri.toLocaleString()} tris · ${fps.toFixed(0)} fps<br>` +
+    `<span class="fine">no library, no network — a fallback (law 40)</span>`;
+  document.getElementById("hud-view").textContent = `yaw ${cam.yaw.toFixed(2)} pitch ${cam.pitch.toFixed(2)} zoom ${cam.zoom.toFixed(2)}`;
+}
+
+function drawGrid(){
+  const z = MODEL.lo[2], W=cvs.width, H=cvs.height;
+  ctx.strokeStyle="rgba(34,211,238,0.07)"; ctx.lineWidth=Math.max(1,DPR*0.5);
+  const step = 10;
+  const x0=Math.floor(MODEL.lo[0]/step)*step-step, x1=MODEL.hi[0]+step*2;
+  const y0=Math.floor(MODEL.lo[1]/step)*step-step, y1=MODEL.hi[1]+step*2;
+  for(let x=x0;x<=x1;x+=step){
+    const A=project([x,y0,z]), B=project([x,y1,z]);
+    ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.stroke();
+  }
+  for(let y=y0;y<=y1;y+=step){
+    const A=project([x0,y,z]), B=project([x1,y,z]);
+    ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.stroke();
+  }
+  void W; void H;
+}
+
+function drawAxes(){
+  const o=MODEL.lo, s=(MODEL.hi[0]-MODEL.lo[0])*0.28;
+  const axes=[ ["X",[o[0]+s,o[1],o[2]],"#ff6b6b"], ["Y",[o[0],o[1]+s,o[2]],"#4ade80"], ["Z",[o[0],o[1],o[2]+s],"#60a5fa"] ];
+  const P0=project(o);
+  ctx.lineWidth=Math.max(1.4,DPR); ctx.font=`${11*DPR}px monospace`;
+  for(const [nm,p,c] of axes){
+    const P1=project(p);
+    ctx.strokeStyle=c; ctx.beginPath(); ctx.moveTo(P0[0],P0[1]); ctx.lineTo(P1[0],P1[1]); ctx.stroke();
+    ctx.fillStyle=c; ctx.fillText(nm, P1[0]+4*DPR, P1[1]);
+  }
+}
+
+function drawAreaOverlay(){
+  // draws the probe plane: where the area witness was taken
+  const probe = probePlane();
+  if(!probe) return;
+  const {axis,coord}=probe;
+  const lo=MODEL.lo, hi=MODEL.hi;
+  let q;
+  if(axis===2) q=[[lo[0],lo[1],coord],[hi[0],lo[1],coord],[hi[0],hi[1],coord],[lo[0],hi[1],coord]];
+  else if(axis===0) q=[[coord,lo[1],lo[2]],[coord,hi[1],lo[2]],[coord,hi[1],hi[2]],[coord,lo[1],hi[2]]];
+  else q=[[lo[0],coord,lo[2]],[hi[0],coord,lo[2]],[hi[0],coord,hi[2]],[lo[0],coord,hi[2]]];
+  const P=q.map(project);
+  ctx.fillStyle="rgba(251,191,36,0.10)"; ctx.strokeStyle="rgba(251,191,36,0.9)"; ctx.lineWidth=Math.max(1.2,DPR);
+  ctx.beginPath(); ctx.moveTo(P[0][0],P[0][1]); for(let i=1;i<4;i++)ctx.lineTo(P[i][0],P[i][1]); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle="rgba(251,191,36,0.95)"; ctx.font=`${11*DPR}px monospace`;
+  ctx.fillText(`area witness plane ${"xyz"[axis]}=${coord.toFixed(2)}`, P[0][0]+6*DPR, P[0][1]-6*DPR);
+}
+
+function drawEmpty(){
+  const W=cvs.width,H=cvs.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#39505f"; ctx.font=`${13*DPR}px monospace`; ctx.textAlign="center";
+  ctx.fillText("no mesh.json — the bridge has not written one yet", W/2, H/2-10*DPR);
+  ctx.fillText("run:  x3d-bridge run src/bridge.x3d out/", W/2, H/2+14*DPR);
+  ctx.textAlign="left";
+}
+
+/* ============================== PANELS =================================== */
+function renderAll(){
+  if(!DATA) return;
+  const L = DATA.loom||{}, cl = L.claims||[], steps = DATA.steps||[], ops = DATA.ops||[];
+  const counts = L.counts||{};
+  const pass = cl.filter(c=>c.status==="pass").length;
+  const fail = cl.filter(c=>c.status==="fail").length;
+  const t = (id,v)=>document.getElementById(id).textContent=v;
+  t("t-profile", DATA.profile||"—");
+  t("t-subject", (DATA.subject||"—").slice(0,18));
+  t("t-ops", ops.length);
+  t("t-faces", steps.length?steps[steps.length-1].faces_after:"—");
+  t("t-tris", (DATA.triangles||0).toLocaleString());
+  t("t-claims", `${pass}✓ ${fail}✗  C${counts.C||0} L${counts.L||0} S${counts.S||0}`);
+  t("s-file", DATA.title||"—");
+  t("s-tess", f(DATA.tess,3)+" mm");
+  t("s-wall", (DATA.wall_ms/1000).toFixed(1)+" s");
+  t("s-loop", DATA.subject?"subject-bound":"—");
+  t("s-hint", fail?`${fail} CLAIM FAILED — read the red rows before trusting the shape`:"edit the tape, re-run the bridge, reload this page");
+  document.getElementById("s-hint").className = fail? "note":"";
+
+  // --- tape
+  document.getElementById("r-tape-n").textContent = ops.length+" ops";
+  document.getElementById("r-tape").innerHTML = ops.map((o,i)=>{
+    const st = steps[i]||{};
+    const c = STATE_COLOUR[st.status||"not_run"];
+    const args = Object.entries(o.floats||{}).map(([k,v])=>k+"="+v.join(",")).join(" ");
+    return `<div class="op" data-i="${i}">
+      <div class="dot" style="background:${c};box-shadow:0 0 6px ${c}"></div>
+      <div><div class="id">${esc(o.id)} <span class="num">${st.ms!=null?st.ms.toFixed(0)+"ms":""}</span></div>
+        <div class="meta">${esc(o.kind)} · ${esc(args.slice(0,44))}${args.length>44?"…":""}</div>
+        <div class="meta">faces ${st.faces_before??"—"} → ${st.faces_after??"—"} ${st.status?`· <span class="${stCls(st.status)}">${st.status}</span>`:""}</div>
+      </div></div>`;
+  }).join("");
+  document.querySelectorAll("#r-tape .op").forEach(el=>{
+    el.onclick=()=>{ sel=+el.dataset.i;
+      document.querySelectorAll("#r-tape .op").forEach(x=>x.classList.remove("sel"));
+      el.classList.add("sel"); showSel(); };
+  });
+
+  // --- provenance
+  document.getElementById("r-prov").innerHTML = kv([
+    ["profile", esc(L.profile||"—")],
+    ["subject", "<code>"+esc((L.subject_sha256||"—").slice(0,20))+"</code>"],
+    ["generated_by", esc(L.generated_by||"—")],
+    ["schema", esc(DATA.schema||"—")],
+    ["verts / tris", `${DATA.verts||0} / ${(DATA.triangles||0).toLocaleString()}`],
+    ["step count", steps.length]
+  ]);
+
+  // --- bbox
+  let bb = "—";
+  if(MODEL){
+    const d=[0,1,2].map(k=>MODEL.hi[k]-MODEL.lo[k]);
+    bb = kv([
+      ["min", MODEL.lo.map(v=>v.toFixed(1)).join(" , ")],
+      ["max", MODEL.hi.map(v=>v.toFixed(1)).join(" , ")],
+      ["size", d.map(v=>v.toFixed(1)).join(" × ")+" mm"],
+      ["diagonal", Math.hypot(...d).toFixed(1)+" mm"],
+      ["tris", MODEL.ntri.toLocaleString()],
+      ["surface area", MODEL.area.reduce((a,b)=>a+b,0).toFixed(1)+" mm²"]
+    ]);
+  }
+
+  // --- envelope: the measured windows from monstertruck-lab
+  document.getElementById("r-env").innerHTML = kv([
+    ["overshoot 0", '<span class="cross">always dead</span>'],
+    ["worked for Ø4", '0.05 – 0.1 mm'],
+    ["worked for Ø3.2 cross", '0.5 mm'],
+    ["tolerance rungs", '1e-4 … 5e-3'],
+    ["above 5e-3", '<span class="cross">not oriented + closed</span>'],
+    ["boss union sink", '≥ 0.1 mm (0 fails)'],
+    ["fillet, 12 edges", '<span class="cross">PANIC</span>']
+  ]) + '<div class="fine" style="margin-top:5px">From <code>monstertruck-lab</code> README §10–§13. The bridge searches inside these windows and records the pair it used, so a shape that only builds at (0.5, 5e-3) is visible as such.</div>';
+
+  // --- traps
+  document.getElementById("r-traps").innerHTML = kv([
+    ["tool crosses empty space", "<span class='note'>carves a surface, not a hole</span>"],
+    ["plane measured off-position", "<span class='note'>removal reads 0.000</span>"],
+    ["union→2 shells", "accept: exactly 1 shell"],
+    ["volume after boolean", "<span class='cross'>do not trust it</span>"],
+    ["slot in this kernel", "<span class='note'>least robust feature</span>"],
+    ["coplanar faces", "boolean fails, always"]
+  ]) + '<div class="fine" style="margin-top:5px">Each entry cost real time. A bridge that does not encode them makes you pay again.</div>';
+
+  // --- refusals
+  const refs = L.refusals||[];
+  document.getElementById("r-refusals").innerHTML = refs.length
+    ? refs.map(r=>`<div><span class="pill hot">${esc(r)}</span></div>`).join("")
+    : '<span class="pass">none — every claim was earned by an instrument</span>';
+
+  // --- limits
+  document.getElementById("r-limits").innerHTML = (L.limitations||["—"])
+    .map(x=>`<div style="padding:2px 0;border-bottom:1px dotted #131c25">· ${esc(x)}</div>`).join("");
+
+  // --- claims table
+  document.getElementById("r-claims").innerHTML = cl.length ? cl.map(c=>{
+    const val = c.value==null?"—":f(c.value,4);
+    const exp = c.expectation==null?"":` <span class="fine">/ ${f(c.expectation,4)}</span>`;
+    const err = (c.expectation!=null && c.value!=null)
+      ? `<div class="fine">${((c.value-c.expectation)/(c.expectation||1)*100).toFixed(1)} %</div>`: "";
+    return `<tr>
+      <td>${esc(c.witness)}${c.detail?`<div class="fine">${esc(String(c.detail).slice(0,70))}</div>`:""}</td>
+      <td><span class="g g${c.grade}">${c.grade}</span></td>
+      <td class="${stCls(c.status)}">${esc(c.status)}</td>
+      <td>${val}${exp}${err}</td>
+      <td class="fine">${esc((c.instrument||"—").slice(0,26))}</td>
+    </tr>`;
+  }).join("") : '<tr><td colspan="5" class="fine">no claims</td></tr>';
+
+  // --- step ledger
+  document.getElementById("r-steps").innerHTML = steps.length ? steps.map(s=>{
+    const srch = (s.overshoot!=null) ? `${s.overshoot} / ${s.tolerance}` : "—";
+    return `<tr><td>${esc(s.op)}</td><td class="fine">${esc(s.kind)}</td>
+      <td class="${stCls(s.status)}">${esc(s.status)}</td>
+      <td>${s.faces_before}→${s.faces_after}</td>
+      <td class="fine">${srch}</td>
+      <td class="fine">${(s.ms/1000).toFixed(1)}s</td></tr>`;
+  }).join("") : '<tr><td colspan="6" class="fine">no steps</td></tr>';
+
+  // --- gate + controls
+  const CTRL = (L.claims||[]).filter(c=>c.witness==="control");
+  const REQUIRED = ["carrier-audit","topology-gate","xml-wellformed","emit-parse","control"];
+  const CONDITIONAL = ["area-exact","boss-crown","bbox-drift"];
+  const reds = [];
+  const check = (name) => {
+    const rows = cl.filter(c=>c.witness===name);
+    if(!rows.length) return "missing";
+    const bad = rows.filter(c=>!(c.grade==="C"&&c.status==="pass"&&c.origin==="executed"));
+    return bad.length ? "red" : "ok";
+  };
+  for(const n of REQUIRED){ const v=check(n); if(v!=="ok") reds.push([n, v]); }
+  for(const n of CONDITIONAL){ const v=check(n); if(v==="red") reds.push([n, v]); }
+  const green = reds.length===0 && CTRL.every(c=>c.status==="pass");
+  const gateEl=document.getElementById("t-gate");
+  gateEl.textContent = green ? "gate PASS" : `gate FAIL (${reds.length})`;
+  gateEl.className = "pill" + (green ? "" : " hot");
+  gateEl.style.color = green ? "var(--pass)" : "var(--fail)";
+  gateEl.style.borderColor = green ? "var(--pass)" : "var(--fail)";
+  document.getElementById("sec-gate").style.borderLeft =
+    "3px solid " + (green ? "var(--pass)" : "var(--fail)");
+  document.getElementById("r-gate-n").textContent = CTRL.length + " controls";
+  const ctrlRows = CTRL.map(c=>{
+    const ok = c.status==="pass";
+    return `<div class="kv"><span>${ok?'<span class="tick">✔</span>':'<span class="cross">✘</span>'} ${esc((c.detail||'').split(':')[0].slice(0,40))}</span><span class="fine">${esc((c.detail||'').slice(41,110))}</span></div>`;
+  }).join("");
+  document.getElementById("r-gate").innerHTML =
+    (green
+      ? '<div style="color:var(--pass);font-weight:600;margin-bottom:4px">GREEN — every required witness is C / executed / pass</div>'
+      : '<div style="color:var(--fail);font-weight:600;margin-bottom:4px">NOT GREEN — the artefact was written but a required witness is red</div>'+
+        reds.map(([n,v])=>`<div><span class="pill hot">${esc(n)}</span> <span class="fine">${v}</span></div>`).join(""))
+    + '<div class="fine" style="margin:6px 0 3px;color:var(--faint)">CONTROLS — wrong things fed to the machinery, which must refuse them:</div>'
+    + ctrlRows;
+
+  // --- loss receipt
+  const LR = (DATA.loss_receipt && DATA.loss_receipt.rows) || [];
+  document.getElementById("r-loss-n").textContent = LR.length
+    ? `${DATA.loss_receipt.kept} kept · ${DATA.loss_receipt.lost} lost · ${DATA.loss_receipt.invented} invented` : "";
+  const DISP = {kept:"var(--pass)", lost:"var(--fail)", invented:"var(--err)"};
+  document.getElementById("r-loss").innerHTML = LR.length ? LR.map(r=>`<tr>
+      <td>${esc(r.property)}</td>
+      <td style="color:${DISP[r.disposition]||"var(--dim)"};font-weight:600">${esc(r.disposition)}</td>
+      <td><span class="g g${r.grade}">${r.grade}</span></td>
+      <td class="fine">${esc(r.note)}</td>
+    </tr>`).join("") : '<tr><td colspan="4" class="fine">no receipt</td></tr>';
+
+  // --- filmstrip
+  document.getElementById("filmstrip").innerHTML = steps.map((s,i)=>{
+    const c=STATE_COLOUR[s.status]||"#7a8fa3";
+    const h=Math.min(100, 20+80*(s.faces_after/(steps[steps.length-1].faces_after||1)));
+    return `<div class="fr" data-i="${i}"><i style="background:${c};height:${h}%"></i><span>${esc(s.op)}</span></div>`;
+  }).join("");
+  document.querySelectorAll("#filmstrip .fr").forEach(el=>{
+    el.onclick=()=>{ sel=+el.dataset.i; showSel();
+      document.querySelectorAll("#filmstrip .fr").forEach(x=>x.classList.remove("on"));
+      el.classList.add("on"); };
+  });
+
+  // area witness HUD
+  const areaClaims = cl.filter(c=>c.witness==="area-exact");
+  document.getElementById("hud-area").innerHTML = areaClaims.length ? areaClaims.map(c=>{
+    const ok = c.status==="pass";
+    return `<div><span class="${ok?"tick":"cross"}">${ok?"✔":"✘"}</span> removed ${f(c.value,4)} mm² <span class="fine">expect ${f(c.expectation,4)}</span></div>`;
+  }).join("") : '<span class="fine">no area claim in this run</span>';
+
+  draw();
+  showSel();
+}
+
+function kv(rows){
+  return rows.map(([k,v])=>`<div class="kv"><span>${k}</span><span>${v}</span></div>`).join("");
+}
+
+function probePlane(){
+  if(!DATA) return null;
+  // the first area claim whose plane we can reconstruct from the step note
+  const s = (DATA.steps||[]).find(s=>/plane axis(\d)=(-?[\d.]+)/.test(s.note||""));
+  if(!s) return null;
+  const m = s.note.match(/plane axis(\d)=(-?[\d.]+)/);
+  return { axis:+m[1], coord:+m[2] };
+}
+
+function showSel(){
+  if(sel==null || !DATA) { document.getElementById("hud-sel").textContent="click an op in the tape"; return; }
+  const o=(DATA.ops||[])[sel], s=(DATA.steps||[])[sel];
+  if(!o) return;
+  const args=Object.entries(o.floats||{}).map(([k,v])=>`${k} = ${v.join(" ")}`).join("<br>");
+  const strs=Object.entries(o.strings||{}).map(([k,v])=>`${k} = ${v.join(" ")}`).join("<br>");
+  document.getElementById("hud-sel").innerHTML =
+    `<b style="color:#fff">${esc(o.id)}</b> · ${esc(o.kind)}<br>`+
+    (args?`<span class="fine">${args}</span><br>`:"")+(strs?`<span class="fine">${strs}</span><br>`:"")+
+    (s?`<span class="${stCls(s.status)}">${s.status}</span> · faces ${s.faces_before}→${s.faces_after}<br>
+       <span class="fine">${esc(s.note)}</span>`:"");
+}
+
+/* ============================== INPUT ==================================== */
+let drag=null;
+cvs.addEventListener("pointerdown",e=>{ drag={x:e.clientX,y:e.clientY,shift:e.shiftKey}; cvs.classList.add("drag"); cvs.setPointerCapture(e.pointerId); });
+cvs.addEventListener("pointermove",e=>{
+  if(!drag) return;
+  const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  drag.x=e.clientX; drag.y=e.clientY;
+  if(drag.shift){ // pan in screen space
+    cam.target[0] -= dx*cam.dist/cvs.width/cam.zoom*DPR*2;
+    cam.target[1] += dy*cam.dist/cvs.height/cam.zoom*DPR*2;
+  } else {
+    cam.yaw += dx*0.008; cam.pitch = Math.max(-1.5,Math.min(1.5,cam.pitch + dy*0.008));
+  }
+  draw();
+});
+cvs.addEventListener("pointerup",e=>{ drag=null; cvs.classList.remove("drag"); cvs.releasePointerCapture(e.pointerId); });
+cvs.addEventListener("wheel",e=>{ e.preventDefault(); cam.zoom *= e.deltaY>0?0.92:1.087; cam.zoom=Math.max(0.2,Math.min(12,cam.zoom)); draw(); },{passive:false});
+window.addEventListener("keydown",e=>{
+  const k=e.key.toLowerCase();
+  if(k==="r"){ resetCam(); }
+  if(k==="w"){ wireframe=!wireframe; }
+  if(k==="e"){ showEdges=!showEdges; }
+  if(k==="a"){ showAreas=!showAreas; }
+  draw();
+});
+
+/* auto-spin, off by default; a control plane should not animate unless asked */
+setInterval(()=>{ if(spin){ cam.yaw += 0.006; draw(); } }, 33);
+
+/* ============================== BOOT ===================================== */
+resize();
+load().then(()=>{ resetCam(); draw(); });
+</script>
+</body>
+</html>

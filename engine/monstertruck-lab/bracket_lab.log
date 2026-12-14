@@ -1,0 +1,49 @@
+=== 1. stock: monolithic L profile (no union!) ===========================
+shell 0: F=8    E=18   (uses 36  ) V=12   χ=2   genus=0  singular_V=0   closed=true manifold=true
+verdict: structurally VALID / carriers exact
+  (6-face L + 2 caps = 8 faces; χ=2, genus 0 — a plain topological ball)
+
+=== 2. chamfer the upright's top edge with a TOOL SOLID ==================
+
+=== 3. subtractive features (each has its OWN tolerance ladder) ==========
+  OK   floor hole 0 r=2               overshoot=0.05  tol=0.0001     4694 ms -> 42 faces
+  OK   floor hole 1 r=2               overshoot=0.05  tol=0.0001    16604 ms -> 76 faces
+  OK   cross hole r=1.6               overshoot=0.05  tol=0.0001    28715 ms -> 110 faces
+  FAIL slot 12x3.6                    exhausted 5 overshoots x 7 tolerances
+
+=== 4. additive feature: boss (union WITH a sink, never face-to-face) ===
+  OK   boss union sink=0.5 over=0.5 tol=0.0001 -> 1 shells
+
+=== 5. verdict ==========================================================
+shell 0: F=127  E=354  (uses 708 ) V=236  χ=9   genus=-3 singular_V=0   closed=true manifold=true
+  note: χ is odd/below 2, so this is NOT a plain sphere. Geometric vertex
+       dedupe collapses point-coincident (pinched) vertices; trust
+       singular_V, not χ, to tell you whether the solid is manifold.
+verdict: structurally VALID / carriers approximate (normal after a boolean)
+features that refused to build: ["slot 12x3.6"]
+  -> try: raise overshoot, lower hole_division, or cut features in a different order
+
+=== 6. tessellation convergence (is the analytic surface what you think?)=
+convergence: bracket
+        tol          volume  Δ vs finest       area     tris
+     5.0e-1       29731.812     0.0104‰  11902.911    56114
+     2.0e-1       29731.812     0.0104‰  11902.911    56114
+     1.0e-1       29731.812     0.0104‰  11902.911    56114
+     5.0e-2       29731.527     0.0008‰  11904.052    56274
+     2.0e-2       29731.509     0.0002‰  11905.162    57458
+     1.0e-2       29731.504     0.0000‰  11905.164    60626
+
+=== 7. as-manufacturable mass properties @ tol=0.05 ======================
+bracket                tris=56274  vol=   29731.527 area=   11904.052 com=(  26.86,  20.01,  11.88) bnd=0 nm=7406
+  watertight: false   (boundary half-edges must be 0, non-manifold 0)
+  stock box volume 160000.0 mm³ -> material removed 130268.5 mm³ (81.4 %)
+
+=== 8. export ===========================================================
+  out/bracket.step (3792652 bytes, 0 tris)
+  out/bracket.obj (10522824 bytes, 56274 tris, tol=0.05)
+  out/bracket.stl (2813784 bytes, 56274 tris, tol=0.05; binary)
+  out/bracket.svg (5755801 bytes, 56274 tris, XY orthographic projection)
+
+total wall time: 168.368741705s
+
+--- tinker: change hole_division 16 -> 8, or overshoot 0.05 -> 0.0, and re-run ---

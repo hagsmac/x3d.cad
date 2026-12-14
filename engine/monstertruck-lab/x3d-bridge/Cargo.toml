@@ -1,0 +1,12 @@
+[package]
+name = "x3d-bridge"
+version = "0.1.0"
+edition = "2021"
+description = "X3D Bridge Control Plane: X3D as the control plane for monstertruck B-rep ops, and back out to X3D"
+
+[dependencies]
+monstertruck-lab = { path = ".." }
+monstertruck = { version = "0.4.3", default-features = false, features = [
+    "modeling", "meshing", "solid", "step",
+] }
+quick-xml = "0.37"

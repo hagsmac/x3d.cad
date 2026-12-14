@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ============================================================================
+   A GREEN BASELINE. Every op here completes and every claim passes.
+  ============================================================================
+   Use this when you want to know whether the bridge itself is healthy. If this
+   tape goes red, the problem is the bridge or the kernel, not your part.
+
+       ./target/release/x3d-bridge run src/plate.x3d out-plate/
+
+   Why a plate and not the L-bracket: on this kernel a union of a pin onto a
+   plain plate is reliable (measured), and onto an L-bracket it silently deletes
+   the pin (measured, see README failure mode 7). A baseline should be boring.
+
+     plate 80 x 40 x 8, boss r4.5 h6 at (60,20), two O4 holes.
+     Expected: two area claims at pi*2^2 = 12.5664, one vacated-space claim at 0.
+  ============================================================================
+-->
+<X3D profile="Immersive" version="4.0">
+  <Scene>
+    <head>
+      <meta name='title' content='Bridge baseline — plate, boss, two holes (all green)'/>
+      <meta name='bridge:profile' content='x3d-bridge/v1'/>
+    </head>
+    <Background skyColor='0.043 0.055 0.075'/>
+    <NavigationInfo type='"EXAMINE" "TURNTABLE"' speed='60'/>
+    <Viewpoint description='Baseline' position='150 120 160' orientation='0 1 0 0.6'/>
+
+    <MetadataSet DEF='mlab:ops' name='mlab:ops' containerField='metadata'>
+      <MetadataSet DEF='b1_plate' name='op' containerField='value'>
+        <MetadataString name='kind' value='"plate"'/>
+        <MetadataDouble name='min' value='0 0 0'/>
+        <MetadataDouble name='max' value='80 40 8'/>
+      </MetadataSet>
+      <MetadataSet DEF='b2_boss' name='op' containerField='value'>
+        <MetadataString name='kind' value='"boss"'/>
+        <MetadataDouble name='cx' value='60'/>
+        <MetadataDouble name='cy' value='20'/>
+        <MetadataDouble name='r' value='4.5'/>
+        <MetadataDouble name='h' value='6'/>
+        <MetadataDouble name='sink' value='0.5'/>
+      </MetadataSet>
+      <MetadataSet DEF='b3_hole' name='op' containerField='value'>
+        <MetadataString name='kind' value='"through_hole"'/>
+        <MetadataDouble name='cx' value='20'/>
+        <MetadataDouble name='cy' value='13'/>
+        <MetadataDouble name='r' value='2'/>
+        <MetadataInteger name='division' value='16'/>
+      </MetadataSet>
+      <MetadataSet DEF='b4_hole' name='op' containerField='value'>
+        <MetadataString name='kind' value='"through_hole"'/>
+        <MetadataDouble name='cx' value='20'/>
+        <MetadataDouble name='cy' value='27'/>
+        <MetadataDouble name='r' value='2'/>
+        <MetadataInteger name='division' value='16'/>
+      </MetadataSet>
+    </MetadataSet>
+  </Scene>
+</X3D>

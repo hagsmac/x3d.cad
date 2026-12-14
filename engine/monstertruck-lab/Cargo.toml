@@ -1,0 +1,22 @@
+[package]
+name = "monstertruck-lab"
+version = "0.1.0"
+edition = "2021"
+description = "A tinker-friendly parametric CAD lab built on the monstertruck B-rep kernel"
+
+[dependencies]
+monstertruck = { version = "0.4.3", default-features = false, features = [
+    "modeling", # builder::*, primitive::*, profile::*
+    "meshing",  # tessellation -> PolygonMesh
+    "solid",    # boolean kernel + fillet + healing
+    "step",     # ISO-10303-21 writer
+] }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[workspace]
+members = ["x3d-bridge"]

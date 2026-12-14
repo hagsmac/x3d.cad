@@ -1,0 +1,463 @@
+{
+ "_doc": "Everything a human authored about each specimen that the kernel cannot know: material, datums, PMI, the load case, and the shop's cost assumptions. Every downstream reference is a FACE QUERY resolved against the as-built B-rep, never a face index. Query keys: op (the tape op that gave birth to the face), normal, extreme (max|min along normal), offset (plane n.p), kind (plane|curved). 'expect' is the offset along the normal that design intent says the face must sit at; a query that resolves to a face elsewhere is MISBOUND, which is worse than missing.",
+ "shop": {
+  "_grade": "S: shop assumptions, edit to your floor. They are inputs, not measurements.",
+  "machine": "3-axis VMC, 12k rpm, BT40",
+  "rate_usd_h": 110,
+  "material_usd_kg": 9.0,
+  "stock_allow_mm": [
+   3,
+   3,
+   1.5
+  ],
+  "mrr_rough_cm3_min": 30,
+  "finish_min_per_cm2": 0.012,
+  "drill_feed_mm_min": 300,
+  "tool_change_min": 0.15,
+  "setup_min": 25,
+  "load_unload_min": 1.5,
+  "deburr_min": 2.0,
+  "cmm_first_article_min": 18,
+  "cmm_sample_rate": 0.1,
+  "cmm_min": 6,
+  "co2_kg_per_kg_al": 8.6,
+  "quantities": [
+   1,
+   5,
+   10,
+   25,
+   50,
+   100,
+   250,
+   500,
+   1000
+  ],
+  "drill_series_mm": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.2,
+   3.3,
+   3.4,
+   3.5,
+   3.7,
+   3.9,
+   4.0,
+   4.2,
+   4.3,
+   4.5,
+   4.8,
+   5.0,
+   5.3,
+   5.5,
+   6.0,
+   6.4,
+   6.6,
+   6.8,
+   7.0,
+   8.0,
+   8.4,
+   9.0,
+   10.0
+  ],
+  "iso273": {
+   "M2.5": [
+    2.7,
+    2.9,
+    3.1
+   ],
+   "M3": [
+    3.2,
+    3.4,
+    3.6
+   ],
+   "M3.5": [
+    3.7,
+    3.9,
+    4.2
+   ],
+   "M4": [
+    4.3,
+    4.5,
+    4.8
+   ],
+   "M5": [
+    5.3,
+    5.5,
+    5.8
+   ],
+   "M6": [
+    6.4,
+    6.6,
+    7.0
+   ]
+  },
+  "tap_drill": {
+   "M3": 2.5,
+   "M4": 3.3,
+   "M5": 4.2,
+   "M6": 5.0
+  }
+ },
+ "material": {
+  "name": "Aluminium 6061-T6",
+  "standard": "ASTM B221",
+  "density_g_mm3": 0.0027,
+  "E_MPa": 68900,
+  "nu": 0.33,
+  "yield_MPa": 276,
+  "uts_MPa": 310,
+  "fatigue_MPa": 96.5,
+  "_grade": "L: handbook values (MMPDS-typical), not a mill cert"
+ },
+ "specimens": {
+  "plate": {
+   "title": "Mounting plate 80x40x8 + boss + 2 holes",
+   "tape": "tapes/plate.x3d",
+   "role": "green baseline: every witness should pass",
+   "datums": {
+    "A": {
+     "normal": [
+      0,
+      0,
+      -1
+     ],
+     "extreme": "max",
+     "kind": "plane",
+     "label": "underside",
+     "expect": 0.0
+    },
+    "B": {
+     "normal": [
+      -1,
+      0,
+      0
+     ],
+     "extreme": "max",
+     "kind": "plane",
+     "label": "left end",
+     "expect": 0.0
+    },
+    "C": {
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "extreme": "max",
+     "kind": "plane",
+     "label": "front side",
+     "expect": 0.0
+    }
+   },
+   "pmi": [
+    {
+     "id": "P1",
+     "feature": "b3_hole",
+     "type": "size",
+     "nominal": 4.0,
+     "plus": 0.1,
+     "minus": 0.0,
+     "text": "Ø4.0 +0.1/0 THRU"
+    },
+    {
+     "id": "P2",
+     "feature": "b3_hole",
+     "type": "position",
+     "tol": 0.2,
+     "datums": "A|B|C",
+     "text": "⌖ Ø0.2 Ⓜ A B C"
+    },
+    {
+     "id": "P3",
+     "feature": "b4_hole",
+     "type": "size",
+     "nominal": 4.0,
+     "plus": 0.1,
+     "minus": 0.0,
+     "text": "Ø4.0 +0.1/0 THRU"
+    },
+    {
+     "id": "P4",
+     "feature": "b4_hole",
+     "type": "position",
+     "tol": 0.2,
+     "datums": "A|B|C",
+     "text": "⌖ Ø0.2 Ⓜ A B C"
+    },
+    {
+     "id": "P5",
+     "feature": "b2_boss",
+     "type": "flatness",
+     "tol": 0.05,
+     "query": {
+      "op": "b2_boss",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "extreme": "max",
+      "kind": "plane",
+      "expect": 14.0
+     },
+     "text": "⏥ 0.05 crown"
+    },
+    {
+     "id": "P6",
+     "feature": "A",
+     "type": "flatness",
+     "tol": 0.05,
+     "query": {
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "extreme": "max",
+      "kind": "plane",
+      "expect": 0.0
+     },
+     "text": "⏥ 0.05 datum A"
+    }
+   ],
+   "fastener": {
+    "holes": [
+     "b3_hole",
+     "b4_hole"
+    ],
+    "screw": "M3.5",
+    "d": 3.5
+   },
+   "loadcase": {
+    "id": "LC1",
+    "name": "Boss push-down, plate bolted at both holes",
+    "fixed": {
+     "op": [
+      "b3_hole",
+      "b4_hole"
+     ],
+     "kind": "curved",
+     "label": "bolt bores"
+    },
+    "load": {
+     "op": "b2_boss",
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "extreme": "max",
+     "kind": "plane",
+     "label": "boss crown",
+     "expect": 14.0
+    },
+    "force_N": 600,
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "h_mm": 1.0,
+    "hand": {
+     "model": "cantilever from the bolt line to the boss",
+     "lever_mm": 40,
+     "b_mm": 40,
+     "t_mm": 8,
+     "E_check": "PL^3/3EI"
+    }
+   }
+  },
+  "bracket": {
+   "title": "L-bracket 80x50x6, boss, 3 holes, chamfer, slot",
+   "tape": "tapes/bracket.x3d",
+   "role": "deliberately red: the kernel deletes the boss and refuses two ops",
+   "datums": {
+    "A": {
+     "normal": [
+      0,
+      0,
+      -1
+     ],
+     "extreme": "max",
+     "kind": "plane",
+     "label": "arm underside",
+     "expect": 0.0
+    },
+    "B": {
+     "normal": [
+      -1,
+      0,
+      0
+     ],
+     "extreme": "max",
+     "kind": "plane",
+     "label": "wall back",
+     "expect": 0.0
+    },
+    "C": {
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "extreme": "max",
+     "kind": "plane",
+     "label": "front side",
+     "expect": 0.0
+    }
+   },
+   "pmi": [
+    {
+     "id": "P1",
+     "feature": "s3_hole_a",
+     "type": "size",
+     "nominal": 4.0,
+     "plus": 0.1,
+     "minus": 0.0,
+     "text": "Ø4.0 +0.1/0 THRU"
+    },
+    {
+     "id": "P2",
+     "feature": "s3_hole_a",
+     "type": "position",
+     "tol": 0.2,
+     "datums": "A|B|C",
+     "text": "⌖ Ø0.2 Ⓜ A B C"
+    },
+    {
+     "id": "P3",
+     "feature": "s4_hole_b",
+     "type": "size",
+     "nominal": 4.0,
+     "plus": 0.1,
+     "minus": 0.0,
+     "text": "Ø4.0 +0.1/0 THRU"
+    },
+    {
+     "id": "P4",
+     "feature": "s4_hole_b",
+     "type": "position",
+     "tol": 0.2,
+     "datums": "A|B|C",
+     "text": "⌖ Ø0.2 Ⓜ A B C"
+    },
+    {
+     "id": "P5",
+     "feature": "s5_cross",
+     "type": "size",
+     "nominal": 3.2,
+     "plus": 0.1,
+     "minus": 0.0,
+     "text": "Ø3.2 +0.1/0 THRU (wall)"
+    },
+    {
+     "id": "P6",
+     "feature": "s2_boss",
+     "type": "flatness",
+     "tol": 0.05,
+     "query": {
+      "op": "s2_boss",
+      "normal": [
+       0,
+       0,
+       1
+      ],
+      "extreme": "max",
+      "kind": "plane",
+      "expect": 11.0
+     },
+     "text": "⏥ 0.05 boss crown"
+    },
+    {
+     "id": "P7",
+     "feature": "s6_chamfer",
+     "type": "size",
+     "nominal": 2.0,
+     "plus": 0.2,
+     "minus": 0.2,
+     "text": "2 × 45° chamfer"
+    },
+    {
+     "id": "P8",
+     "feature": "A",
+     "type": "flatness",
+     "tol": 0.05,
+     "query": {
+      "normal": [
+       0,
+       0,
+       -1
+      ],
+      "extreme": "max",
+      "kind": "plane",
+      "expect": 0.0
+     },
+     "text": "⏥ 0.05 datum A"
+    }
+   ],
+   "fastener": {
+    "holes": [
+     "s3_hole_a",
+     "s4_hole_b"
+    ],
+    "screw": "M3.5",
+    "d": 3.5
+   },
+   "loadcase": {
+    "id": "LC1",
+    "name": "Boss push-down, wall bolted to a column",
+    "fixed": {
+     "normal": [
+      -1,
+      0,
+      0
+     ],
+     "extreme": "max",
+     "kind": "plane",
+     "label": "wall back (datum B)",
+     "expect": 0.0
+    },
+    "load": {
+     "op": "s2_boss",
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "extreme": "max",
+     "kind": "plane",
+     "label": "boss crown",
+     "expect": 11.0
+    },
+    "fallback_load": {
+     "normal": [
+      1,
+      0,
+      0
+     ],
+     "extreme": "max",
+     "kind": "plane",
+     "label": "arm tip face",
+     "expect": 80.0
+    },
+    "force_N": 400,
+    "direction": [
+     0,
+     0,
+     -1
+    ],
+    "h_mm": 1.0,
+    "hand": {
+     "model": "cantilever arm from the wall face",
+     "lever_mm": 74,
+     "b_mm": 40,
+     "t_mm": 6,
+     "E_check": "PL^3/3EI"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ==========================================================================
+   X3D BRIDGE CONTROL PLANE — the source scene
+  ==========================================================================
+   This file is a PROGRAM. The <MetadataSet DEF='mlab:ops'> block below is an
+   instruction tape: each child is one monstertruck operation, in order. Run
+
+       ./target/release/x3d-bridge run src/bridge.x3d out/
+
+   and the bridge parses this file, executes the tape on the B-rep kernel,
+   measures every step, and writes back:
+
+       out/bridge.x3d   the same scene, now self-evidencing (tape + geometry
+                        + claims + HUD panels + filmstrip)
+       out/run.json     everything the HTML control plane renders
+       out/loom.json    loom.block/1: claims at grade C/L/S, refusals, limits
+
+   Then edit ANY number in the tape and run it again. That is the loop.
+
+  ············································································
+   THE OP VOCABULARY (grep this list when the bridge says mlab-unknown-op)
+  ············································································
+    l_bracket   arm wall thick width              monolithic profile, no union
+    channel     length height wall depth
+    plate/box   min(3) max(3)
+    pin/boss    cx cy r h                         unioned boss, sink 0.5 mm
+    through_hole cx cy r [z0 z1 division]         removed area must equal pi r^2
+    hole_along  origin(3) axis(3) r depth         cross-hole; oblique = no exact claim
+    slot        cx cy length r [dir depth progress]
+    chamfer     nose(3) u_in(3) v_in(3) leg length
+    gusset      x y lx ly depth
+    union       min(3) max(3)
+    transform   translate(3)                      rigid, exact, no re-tessellation
+
+  ············································································
+   WHY THE NUMBERS BELOW ARE THESE NUMBERS  (measured, monstertruck 0.4.3)
+  ············································································
+   * overshoot 0      is ALWAYS dead — every boolean needs the tool to cross
+                      the surface. The bridge searches 0.05 0.1 0.25 0.5 1.0.
+   * tolerance rungs  1e-4 .. 5e-3; nothing coarser is offered because above
+                      ~5e-3 the kernel returns "not oriented and closed".
+   * a slot is the   least robust feature in this envelope; if a run fails,
+                      it is almost always the slot. That failure is recorded,
+                      not hidden.
+   * volume from a   boolean's tessellation is untrustworthy (monstertruck-lab
+                      README section 10). So the witness here is PROJECTED AREA
+                      on a plane: winding-free, and exact to the last digit.
+  ==========================================================================
+-->
+<X3D profile="Immersive" version="4.0"
+     xmlns:xsd='http://www.w3.org/2001/XMLSchema-instance'
+     xsd:noNamespaceSchemaLocation='http://www.web3d.org/specifications/x3d-4.0.xsd'>
+  <Scene>
+    <head>
+      <meta name='title' content='Bridge Control Plane — L-bracket, 3 cuts, 1 boss'/>
+      <meta name='description' content='A tinkerable source scene: the metadata block is the program, everything else is how to show it.'/>
+      <meta name='bridge:profile' content='x3d-bridge/v1'/>
+      <meta name='bridge:units' content='mm'/>
+    </head>
+
+    <Background skyColor='0.043 0.055 0.075' groundColor='0.08 0.09 0.11 0.03 0.035 0.045'/>
+    <NavigationInfo type='"EXAMINE" "TURNTABLE"' speed='40' headlight='true'/>
+    <Viewpoint description='Source scene — the tape is the content' position='160 120 190' orientation='0 1 0 0.65'/>
+
+    <!-- ==================================================================
+         THE TAPE
+         ================================================================== -->
+    <MetadataSet DEF='mlab:ops' name='mlab:ops' containerField='metadata'>
+
+      <!-- Step 1. The base. A single monolithic profile extruded in XZ: one
+           solid, no union, so nothing can silently become two shells. -->
+      <MetadataSet DEF='s1_base' name='op' containerField='value'>
+        <MetadataString name='kind'  value='"l_bracket"'/>
+        <MetadataDouble name='arm'   value='80'/>
+        <MetadataDouble name='wall'  value='50'/>
+        <MetadataDouble name='thick' value='6'/>
+        <MetadataDouble name='width' value='40'/>
+      </MetadataSet>
+
+      <!-- Step 2. The boss. A union, not a cut: the acceptance predicate is
+           "still exactly one shell", which is how a floating pad is caught.
+
+           IT IS DELIBERATELY NOT AT (22,20) ANY MORE. The first version put the
+           boss exactly over s3_hole_a, so the pad's shaft ran straight down the
+           hole: the pad met the plate only in the annulus r = 4.5 vs r = 2, at
+           one thin ring, and the union came back as a second, floating shell
+           for every one of the four sink values. The predicate refused it. A
+           boss belongs on material, not on a void — put it beside the hole. -->
+      <MetadataSet DEF='s2_boss' name='op' containerField='value'>
+        <MetadataString name='kind' value='"boss"'/>
+        <MetadataDouble name='cx'   value='30'/>
+        <MetadataDouble name='cy'   value='32'/>
+        <MetadataDouble name='r'    value='4.5'/>
+        <MetadataDouble name='h'    value='5'/>
+        <MetadataDouble name='sink' value='0.5'/>
+        <!-- z is optional: omit it and the bridge stands the pad on the
+             material directly under (cx,cy) — the arm here, at z = 6, NOT the
+             wall's z = 50 that a bounding box would hand you. -->
+      </MetadataSet>
+
+      <!-- Step 3. First mounting hole. Expects to remove pi*2^2 = 12.566 mm^2
+           from the floor (z = 0). If it reports anything else, the boolean
+           did something other than what this comment says. -->
+      <MetadataSet DEF='s3_hole_a' name='op' containerField='value'>
+        <MetadataString name='kind'     value='"through_hole"'/>
+        <MetadataDouble name='cx'       value='22'/>
+        <MetadataDouble name='cy'       value='20'/>
+        <MetadataDouble name='r'        value='2'/>
+        <MetadataInteger name='division' value='16'/>
+      </MetadataSet>
+
+      <!-- Step 4. Second hole, 36 mm along the arm. Same expectation. -->
+      <MetadataSet DEF='s4_hole_b' name='op' containerField='value'>
+        <MetadataString name='kind'     value='"through_hole"'/>
+        <MetadataDouble name='cx'       value='58'/>
+        <MetadataDouble name='cy'       value='20'/>
+        <MetadataDouble name='r'        value='2'/>
+        <MetadataInteger name='division' value='16'/>
+      </MetadataSet>
+
+      <!-- Step 5. The cross-hole: through the wall, along +X, r 1.6 so it
+           lands on the x = 0 face as pi*1.6^2 = 8.042 mm^2. -->
+      <MetadataSet DEF='s5_cross' name='op' containerField='value'>
+        <MetadataString name='kind'   value='"hole_along"'/>
+        <MetadataDouble name='origin' value='-1 20 30'/>
+        <MetadataDouble name='axis'   value='1 0 0'/>
+        <MetadataDouble name='r'      value='1.6'/>
+        <MetadataDouble name='depth'  value='8'/>
+        <MetadataInteger name='division' value='16'/>
+      </MetadataSet>
+
+      <!-- Step 6. A rib, chamfered at the free corner, so the tape exercises
+           a tool-solid cut as well as a profile cut. -->
+      <MetadataSet DEF='s6_chamfer' name='op' containerField='value'>
+        <MetadataString name='kind'  value='"chamfer"'/>
+        <MetadataDouble name='nose'  value='80 20 6'/>
+        <MetadataDouble name='u_in'  value='-1 0 0'/>
+        <MetadataDouble name='v_in'  value='0 0 -1'/>
+        <MetadataDouble name='leg'   value='2'/>
+        <MetadataDouble name='length' value='40'/>
+      </MetadataSet>
+
+      <!-- Step 7. The stadium slot. IT WILL NOT BUILD on this kernel, and that
+           is now a measured fact rather than a hunch. Three arrangements tried
+           2026-12-11 (the tape's own stadium; a compound tool of two pins plus
+           a bar; that compound as three sequential cuts): every one returns
+           NotClosedShell or EmptyOutputShell — while a ROUND hole in the very
+           same wall builds at tol 1e-4. So the defect is the stadium profile's
+           tangent joins, not the position, the tolerance or the overshoot.
+
+           It stays in the tape, red, because a bridge that silently drops the
+           ops it cannot do is the failure this whole project exists to avoid.
+           Try it yourself: change cx/cy/length/r and watch it fail. -->
+      <MetadataSet DEF='s7_slot' name='op' containerField='value'>
+        <MetadataString name='kind'   value='"slot"'/>
+        <MetadataDouble name='cx'     value='40'/>
+        <MetadataDouble name='cy'     value='20'/>
+        <MetadataDouble name='length' value='18'/>
+        <MetadataDouble name='r'      value='2.5'/>
+        <MetadataDouble name='depth'  value='10'/>
+        <MetadataString name='dir'    value='"x"'/>
+      </MetadataSet>
+    </MetadataSet>
+
+    <!-- ==================================================================
+         HOW TO SHOW IT
+         The bridge overwrites these with its own readout, but their presence
+         is the contract: every consumer of this file is told where the HUD
+         lives and what the probe plane means.
+         ================================================================== -->
+    <MetadataSet DEF='mlab:display' name='mlab:display' containerField='metadata'>
+      <MetadataString name='hud'     value='"HUD_PROV" "HUD_CLAIMS" "HUD_OPS" "HUD_LEGEND"'/>
+      <MetadataString name='probe'   value='"the plane the area witness was taken on"'/>
+      <MetadataString name='filmstrip' value='"one marker per op, coloured by status"'/>
+      <MetadataString name='colours' value='"pass=green fail=red error=orange not_run=grey deferred=amber"'/>
+    </MetadataSet>
+
+    <Transform>
+      <Shape>
+        <Appearance><Material emissiveColor='0.02 0.03 0.05' diffuseColor='0.12 0.13 0.15'/></Appearance>
+        <IndexedFaceSet solid='false'>
+          <Coordinate point='-90 0 -10 130 0 -10 130 0 130 -90 0 130'/>
+        </IndexedFaceSet>
+      </Shape>
+    </Transform>
+  </Scene>
+</X3D>
