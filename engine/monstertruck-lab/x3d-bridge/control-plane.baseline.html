@@ -649,8 +649,8 @@ function showSel(){
   if(sel==null || !DATA) { document.getElementById("hud-sel").textContent="click an op in the tape"; return; }
   const o=(DATA.ops||[])[sel], s=(DATA.steps||[])[sel];
   if(!o) return;
-  const args=Object.entries(o.floats||{}).map(([k,v])=>`${k} = ${v.join(" ")}`).join("<br>");
-  const strs=Object.entries(o.strings||{}).map(([k,v])=>`${k} = ${v.join(" ")}`).join("<br>");
+  const args=Object.entries(o.floats||{}).map(([k,v])=>`${esc(k)} = ${[].concat(v).map(esc).join(" ")}`).join("<br>");
+  const strs=Object.entries(o.strings||{}).map(([k,v])=>`${esc(k)} = ${[].concat(v).map(esc).join(" ")}`).join("<br>");
   document.getElementById("hud-sel").innerHTML =
     `<b style="color:#fff">${esc(o.id)}</b> · ${esc(o.kind)}<br>`+
     (args?`<span class="fine">${args}</span><br>`:"")+(strs?`<span class="fine">${strs}</span><br>`:"")+
